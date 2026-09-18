@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F0E8">
+<title>Chulbuli</title>
+<meta name="description" content="A piece from the Chulbuli collection.">
+<meta property="og:title" content="Chulbuli">
+<meta property="og:description" content="A piece from the Chulbuli collection.">
+<meta property="og:image" content="assets/img/phulwari-anarkali-1.webp">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="wrap masthead__inner">
+    <nav class="nav" aria-label="Main">
+      <a href="collection.html">Collection</a>
+      <a href="about.html">Our story</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a class="brand" href="index.html" aria-label="Chulbuli, home"><img src="assets/img/logo.png" alt="Chulbuli"></a>
+    <div class="masthead__right">
+      <button class="bag-btn" data-open-bag aria-label="Open bag">Bag <span class="bag-btn__count" data-has="false">0</span></button>
+      <button class="menu-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<nav class="menu" aria-label="Mobile">
+  <a href="collection.html" style="--i:0">Collection</a>
+  <a href="about.html" style="--i:1">Our story</a>
+  <a href="contact.html" style="--i:2">Contact</a>
+  <a href="https://wa.me/919256220997" target="_blank" rel="noopener" style="--i:3">WhatsApp</a>
+</nav>
+
+<main id="main">
+
+  <section class="wrap pt-head">
+    <a class="tlink" href="collection.html" style="display:inline-block;margin-bottom:20px">Back to the collection</a>
+    <div class="pdp" data-product></div>
+  </section>
+
+  <section class="sec wrap">
+    <div class="sec-head">
+      <h2 class="d3" data-reveal>You might also like</h2>
+      <a class="tlink" href="collection.html" data-reveal>View All</a>
+    </div>
+    <div class="grid" data-related></div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div style="grid-column:1/-1">
+        <img class="footer__mark" src="assets/img/logo.png" alt="Chulbuli">
+        <p class="lede" style="color:rgba(245,240,232,.7);margin-top:16px;max-width:30ch">
+          Jaipur ethnic wear, picked by hand. Shipped across India.
+        </p>
+      </div>
+      <div>
+        <h3>Shop</h3>
+        <ul>
+          <li><a href="collection.html?category=short-kurti">Short kurtis</a></li>
+          <li><a href="collection.html?category=kurta-set">Kurta sets</a></li>
+          <li><a href="collection.html?category=anarkali">Anarkalis</a></li>
+          <li><a href="collection.html">Everything</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Reach us</h3>
+        <ul>
+          <li><a href="https://wa.me/919256220997" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="https://www.instagram.com/chulbuli.official_/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__base">
+      <span>&copy; <span id="yr"></span> Chulbuli</span>
+      <span>Prepaid only &middot; No returns or exchanges</span>
+    </div>
+  </div>
+</footer>
+
+<div class="scrim"></div>
+<aside class="drawer" id="bagDrawer" aria-label="Your bag">
+  <div class="drawer__head">
+    <h2 style="font-size:1.35rem">Your bag</h2>
+    <button data-close-panel aria-label="Close bag" style="font-size:1.5rem;line-height:1">&times;</button>
+  </div>
+  <div class="drawer__list"></div>
+  <div class="drawer__foot"></div>
+</aside>
+<div class="buybar">
+  <span data-bar-price style="font-size:.95rem"></span>
+  <button class="btn" data-bar-add disabled>Add to bag</button>
+</div>
+<script src="assets/js/products.js"></script>
+<script src="assets/js/app.js"></script>
+<script>document.getElementById("yr").textContent=new Date().getFullYear();</script>
+</body>
+</html>

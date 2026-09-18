@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F0E8">
+<title>The collection — Chulbuli</title>
+<meta name="description" content="Every Chulbuli piece: short kurtis, kurta sets, anarkalis and co-ord sets from Jaipur.">
+<meta property="og:title" content="The collection — Chulbuli">
+<meta property="og:description" content="Every Chulbuli piece: short kurtis, kurta sets, anarkalis and co-ord sets from Jaipur.">
+<meta property="og:image" content="assets/img/phulwari-anarkali-1.webp">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="wrap masthead__inner">
+    <nav class="nav" aria-label="Main">
+      <a href="collection.html">Collection</a>
+      <a href="about.html">Our story</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a class="brand" href="index.html" aria-label="Chulbuli, home"><img src="assets/img/logo.png" alt="Chulbuli"></a>
+    <div class="masthead__right">
+      <button class="bag-btn" data-open-bag aria-label="Open bag">Bag <span class="bag-btn__count" data-has="false">0</span></button>
+      <button class="menu-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<nav class="menu" aria-label="Mobile">
+  <a href="collection.html" style="--i:0">Collection</a>
+  <a href="about.html" style="--i:1">Our story</a>
+  <a href="contact.html" style="--i:2">Contact</a>
+  <a href="https://wa.me/919256220997" target="_blank" rel="noopener" style="--i:3">WhatsApp</a>
+</nav>
+
+<main id="main">
+
+  <section class="wrap pt-head" style="padding-bottom:0">
+    <p class="eyebrow" data-reveal>Everything on the rack</p>
+    <h1 class="d2" style="margin-top:10px" data-reveal>The collection</h1>
+  </section>
+
+  <section class="wrap">
+    <div class="filter-toolbar">
+      <p class="eyebrow" data-count style="margin:0"></p>
+      <button class="filter-btn" data-open-filters aria-haspopup="dialog">
+        Filters <span class="filter-btn__dot" data-active-count>0</span>
+      </button>
+    </div>
+    <div class="grid" data-grid></div>
+    <p class="lede" style="margin-top:40px;max-width:60ch">Pieces marked &ldquo;ask availability&rdquo; are out of stock right now &mdash; message us anyway, we restock often.</p>
+  </section>
+
+  <section class="wrap" style="padding-bottom:clamp(40px,8vw,90px)"></section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div style="grid-column:1/-1">
+        <img class="footer__mark" src="assets/img/logo.png" alt="Chulbuli">
+        <p class="lede" style="color:rgba(245,240,232,.7);margin-top:16px;max-width:30ch">
+          Jaipur ethnic wear, picked by hand. Shipped across India.
+        </p>
+      </div>
+      <div>
+        <h3>Shop</h3>
+        <ul>
+          <li><a href="collection.html?category=short-kurti">Short kurtis</a></li>
+          <li><a href="collection.html?category=kurta-set">Kurta sets</a></li>
+          <li><a href="collection.html?category=anarkali">Anarkalis</a></li>
+          <li><a href="collection.html">Everything</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Reach us</h3>
+        <ul>
+          <li><a href="https://wa.me/919256220997" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="https://www.instagram.com/chulbuli.official_/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__base">
+      <span>&copy; <span id="yr"></span> Chulbuli</span>
+      <span>Prepaid only &middot; No returns or exchanges</span>
+    </div>
+  </div>
+</footer>
+
+<div class="scrim"></div>
+<aside class="drawer" id="bagDrawer" aria-label="Your bag">
+  <div class="drawer__head">
+    <h2 style="font-size:1.35rem">Your bag</h2>
+    <button data-close-panel aria-label="Close bag" style="font-size:1.5rem;line-height:1">&times;</button>
+  </div>
+  <div class="drawer__list"></div>
+  <div class="drawer__foot"></div>
+</aside>
+
+<aside class="drawer filter-drawer" id="filterDrawer" aria-label="Filters">
+  <div class="drawer__head">
+    <h2 style="font-size:1.35rem">Filters</h2>
+    <button data-close-panel aria-label="Close filters" style="font-size:1.5rem;line-height:1">&times;</button>
+  </div>
+  <div class="drawer__list">
+    <div class="filter-group">
+      <p class="filter-group__label">Type</p>
+      <div class="filters">
+        <button class="chip" data-filter="category:anarkali" aria-pressed="false">Anarkalis</button>
+        <button class="chip" data-filter="category:kurta-set" aria-pressed="false">Kurta sets</button>
+        <button class="chip" data-filter="category:short-kurti" aria-pressed="false">Short kurtis</button>
+        <button class="chip" data-filter="category:co-ord" aria-pressed="false">Co-ord sets</button>
+        <button class="chip" data-filter="category:dress" aria-pressed="false">Dresses</button>
+      </div>
+    </div>
+    <div class="filter-group">
+      <p class="filter-group__label">Occasion</p>
+      <div class="filters">
+        <button class="chip" data-filter="occasion:everyday" aria-pressed="false">Everyday</button>
+        <button class="chip" data-filter="occasion:work" aria-pressed="false">Work</button>
+        <button class="chip" data-filter="occasion:festive" aria-pressed="false">Festive</button>
+      </div>
+    </div>
+    <div class="filter-group">
+      <p class="filter-group__label">Colour</p>
+      <div class="filters">
+        <button class="chip" data-filter="colour:indigo" aria-pressed="false">Indigo</button>
+        <button class="chip" data-filter="colour:black" aria-pressed="false">Black</button>
+        <button class="chip" data-filter="colour:rust" aria-pressed="false">Rust</button>
+        <button class="chip" data-filter="colour:maroon" aria-pressed="false">Maroon</button>
+        <button class="chip" data-filter="colour:ivory" aria-pressed="false">Ivory</button>
+        <button class="chip" data-filter="colour:teal" aria-pressed="false">Teal</button>
+        <button class="chip" data-filter="colour:green" aria-pressed="false">Green</button>
+        <button class="chip" data-filter="colour:red" aria-pressed="false">Red</button>
+        <button class="chip" data-filter="colour:plum" aria-pressed="false">Plum</button>
+        <button class="chip" data-filter="colour:pink" aria-pressed="false">Pink</button>
+      </div>
+    </div>
+    <div class="filter-group">
+      <p class="filter-group__label">Size</p>
+      <div class="filters">
+        <button class="chip" data-filter="size:M" aria-pressed="false">M</button>
+        <button class="chip" data-filter="size:L" aria-pressed="false">L</button>
+        <button class="chip" data-filter="size:XL" aria-pressed="false">XL</button>
+        <button class="chip" data-filter="size:XXL" aria-pressed="false">XXL</button>
+        <button class="chip" data-filter="size:XXXL" aria-pressed="false">XXXL</button>
+      </div>
+    </div>
+  </div>
+  <div class="drawer__foot" style="display:flex;gap:10px">
+    <button class="btn btn--quiet" data-clear-filters style="flex:1">Clear all</button>
+    <button class="btn" data-close-panel style="flex:1" data-show-results>Show results</button>
+  </div>
+</aside>
+
+<script src="assets/js/products.js"></script>
+<script src="assets/js/app.js"></script>
+<script>document.getElementById("yr").textContent=new Date().getFullYear();</script>
+</body>
+</html>
