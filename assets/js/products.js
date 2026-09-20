@@ -21,7 +21,7 @@ const PRODUCTS = [
   {
     id: "laal-bagh-kurta-set",
     name: "Laal Bagh Kurta Set",
-    price: 2650,
+    price: 2999,
     category: "kurta-set",
     occasion: "festive",
     colour: "red",
