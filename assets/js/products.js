@@ -12,7 +12,7 @@
    colour    rust | indigo | olive | teal | green | red | maroon | plum | pink | ivory | black
    sizes     array. Remove a size to stop offering it.
    soldOut   true or false. Sold-out pieces stay visible on the site.
-   images    filenames in assets/img/, without .webp.
+   images    filenames in assets/img/, without .webp. ALL LOWERCASE.
              First is the card image, second shows on hover.
    note      one line on the product page.
    ========================================================================== */
@@ -55,8 +55,8 @@ const PRODUCTS = [
     note: "Full flare, floor length. Best worn where there is room to turn.",
   },
   {
-    id: "titli-chambray-co-ord set",
-    name: "Titli Chambray co-ord set",
+    id: "titli-chambray-co-ord-set",
+    name: "Titli Chambray Co-ord Set",
     price: 1599,
     category: "co-ord",
     occasion: "work",
@@ -64,7 +64,7 @@ const PRODUCTS = [
     sizes: ["M", "L", "XL", "XXL", "XXXL"],
     soldOut: false,
     images: ["titli-chambray-kurti-1", "titli-chambray-kurti-2", "titli-chambray-kurti-3"],
-    note: "Short enough for jeans, long enough for the office.",
+    note: "Top and bottom in one print. Nothing to think about in the morning.",
   },
   {
     id: "kaali-saanjh-dress",
@@ -159,8 +159,8 @@ const PRODUCTS = [
     colour: "maroon",
     sizes: ["M", "L", "XL", "XXL", "XXXL"],
     soldOut: false,
-    images: ["marun-sitara-Kurti-1"],
-    note: "Top and bottom in one print. Nothing to think about in the morning.",
+    images: ["marun-sitara-kurti-1"],
+    note: "Short enough for jeans, long enough for the office.",
   },
   {
     id: "neel-ajrakh-sharara-set",
@@ -332,7 +332,7 @@ const PRODUCTS = [
   },
   {
     id: "neel-lehar-kurti",
-    name: "Neel Lehar kurti",
+    name: "Neel Lehar Kurti",
     price: 849,
     category: "short-kurti",
     occasion: "everyday",
@@ -340,7 +340,7 @@ const PRODUCTS = [
     sizes: ["M", "L", "XL", "XXL", "XXXL"],
     soldOut: false,
     images: ["neel-lehar-kurti-1", "neel-lehar-kurti-2", "neel-lehar-kurti-3"],
-    note: "Top and bottom in one print. Nothing to think about in the morning.",
+    note: "Short enough for jeans, long enough for the office.",
   },
   {
     id: "kalamkari-kali-top",
