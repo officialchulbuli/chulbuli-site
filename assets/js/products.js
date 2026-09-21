@@ -12,7 +12,7 @@
    colour    rust | indigo | olive | teal | green | red | maroon | plum | pink | ivory | black
    sizes     array. Remove a size to stop offering it.
    soldOut   true or false. Sold-out pieces stay visible on the site.
-   images    filenames in assets/img/, without .webp.
+   images    filenames in assets/img/, without .webp. ALL LOWERCASE.
              First is the card image, second shows on hover.
    note      one line on the product page.
    ========================================================================== */
@@ -21,7 +21,7 @@ const PRODUCTS = [
   {
     id: "laal-bagh-kurta-set",
     name: "Laal Bagh Kurta Set",
-    price: 2650,
+    price: 2199,
     category: "kurta-set",
     occasion: "festive",
     colour: "red",
@@ -33,7 +33,7 @@ const PRODUCTS = [
   {
     id: "gulab-bagh-co-ord",
     name: "Gulab Bagh Co-ord",
-    price: 1699,
+    price: 2499,
     category: "co-ord",
     occasion: "festive",
     colour: "ivory",
@@ -45,7 +45,7 @@ const PRODUCTS = [
   {
     id: "phulwari-anarkali",
     name: "Phulwari Anarkali",
-    price: 2499,
+    price: 1899,
     category: "anarkali",
     occasion: "festive",
     colour: "ivory",
@@ -55,21 +55,21 @@ const PRODUCTS = [
     note: "Full flare, floor length. Best worn where there is room to turn.",
   },
   {
-    id: "titli-chambray-kurti",
-    name: "Titli Chambray Kurti",
-    price: 799,
-    category: "short-kurti",
+    id: "titli-chambray-co-ord-set",
+    name: "Titli Chambray Co-ord Set",
+    price: 1599,
+    category: "co-ord",
     occasion: "work",
     colour: "indigo",
     sizes: ["M", "L", "XL", "XXL", "XXXL"],
     soldOut: false,
     images: ["titli-chambray-kurti-1", "titli-chambray-kurti-2", "titli-chambray-kurti-3"],
-    note: "Short enough for jeans, long enough for the office.",
+    note: "Top and bottom in one print. Nothing to think about in the morning.",
   },
   {
     id: "kaali-saanjh-dress",
     name: "Kaali Saanjh Dress",
-    price: 2450,
+    price: 1699,
     category: "dress",
     occasion: "work",
     colour: "black",
@@ -81,7 +81,7 @@ const PRODUCTS = [
   {
     id: "ajrakh-chhaya-top",
     name: "Ajrakh Chhaya Top",
-    price: 799,
+    price: 849,
     category: "short-kurti",
     occasion: "everyday",
     colour: "indigo",
@@ -93,7 +93,7 @@ const PRODUCTS = [
   {
     id: "kaali-sona-kurta-set",
     name: "Kaali Sona Kurta Set",
-    price: 2750,
+    price: 2099,
     category: "kurta-set",
     occasion: "festive",
     colour: "black",
@@ -105,7 +105,7 @@ const PRODUCTS = [
   {
     id: "neel-chakra-top",
     name: "Neel Chakra Top",
-    price: 799,
+    price: 849,
     category: "short-kurti",
     occasion: "everyday",
     colour: "indigo",
@@ -117,7 +117,7 @@ const PRODUCTS = [
   {
     id: "feroza-chikan-kurti",
     name: "Feroza Chikan Kurti",
-    price: 799,
+    price: 1099,
     category: "short-kurti",
     occasion: "work",
     colour: "teal",
@@ -129,7 +129,7 @@ const PRODUCTS = [
   {
     id: "maati-kalaa-kurta-set",
     name: "Maati Kalaa Kurta Set",
-    price: 2250,
+    price: 1899,
     category: "kurta-set",
     occasion: "work",
     colour: "rust",
@@ -141,7 +141,7 @@ const PRODUCTS = [
   {
     id: "raat-rani-set",
     name: "Raat Rani Set",
-    price: 2850,
+    price: 2699,
     category: "kurta-set",
     occasion: "festive",
     colour: "black",
@@ -151,21 +151,21 @@ const PRODUCTS = [
     note: "Kurta, matching bottoms and dupatta. The whole thing, sorted.",
   },
   {
-    id: "marun-sitara-co-ord",
-    name: "Marun Sitara Co-ord",
-    price: 1699,
-    category: "co-ord",
+    id: "marun-sitara-kurti",
+    name: "Marun Sitara Kurti",
+    price: 1599,
+    category: "short-kurti",
     occasion: "work",
     colour: "maroon",
     sizes: ["M", "L", "XL", "XXL", "XXXL"],
     soldOut: false,
-    images: ["marun-sitara-co-ord-1"],
-    note: "Top and bottom in one print. Nothing to think about in the morning.",
+    images: ["marun-sitara-kurti-1"],
+    note: "Short enough for jeans, long enough for the office.",
   },
   {
     id: "neel-ajrakh-sharara-set",
     name: "Neel Ajrakh Sharara Set",
-    price: 3999,
+    price: 2499,
     category: "kurta-set",
     occasion: "festive",
     colour: "indigo",
@@ -177,7 +177,7 @@ const PRODUCTS = [
   {
     id: "chandan-booti-set",
     name: "Chandan Booti Set",
-    price: 2850,
+    price: 2249,
     category: "kurta-set",
     occasion: "festive",
     colour: "rust",
@@ -189,7 +189,7 @@ const PRODUCTS = [
   {
     id: "baingani-booti-set",
     name: "Baingani Booti Set",
-    price: 2450,
+    price: 1499,
     category: "kurta-set",
     occasion: "work",
     colour: "plum",
@@ -201,7 +201,7 @@ const PRODUCTS = [
   {
     id: "kaali-rani-set",
     name: "Kaali Rani Set",
-    price: 2750,
+    price: 2849,
     category: "kurta-set",
     occasion: "festive",
     colour: "black",
@@ -213,7 +213,7 @@ const PRODUCTS = [
   {
     id: "hara-kamal-set",
     name: "Hara Kamal Set",
-    price: 2950,
+    price: 2999,
     category: "kurta-set",
     occasion: "festive",
     colour: "teal",
@@ -225,7 +225,7 @@ const PRODUCTS = [
   {
     id: "raat-paisley-co-ord",
     name: "Raat Paisley Co-ord",
-    price: 1699,
+    price: 2499,
     category: "co-ord",
     occasion: "work",
     colour: "black",
@@ -237,7 +237,7 @@ const PRODUCTS = [
   {
     id: "kasturi-paisley-set",
     name: "Kasturi Paisley Set",
-    price: 2550,
+    price: 1399,
     category: "kurta-set",
     occasion: "work",
     colour: "black",
@@ -249,7 +249,7 @@ const PRODUCTS = [
   {
     id: "marun-bandhej-co-ord",
     name: "Marun Bandhej Co-ord",
-    price: 1699,
+    price: 2199,
     category: "co-ord",
     occasion: "festive",
     colour: "maroon",
@@ -261,7 +261,7 @@ const PRODUCTS = [
   {
     id: "phool-kyari-shirt",
     name: "Phool Kyari Shirt",
-    price: 799,
+    price: 1499,
     category: "short-kurti",
     occasion: "work",
     colour: "ivory",
@@ -273,7 +273,7 @@ const PRODUCTS = [
   {
     id: "raagini-colourblock-set",
     name: "Raagini Colourblock Set",
-    price: 1699,
+    price: 2999,
     category: "co-ord",
     occasion: "work",
     colour: "rust",
@@ -285,7 +285,7 @@ const PRODUCTS = [
   {
     id: "hara-bandhej-shirt",
     name: "Hara Bandhej Shirt",
-    price: 799,
+    price: 999,
     category: "short-kurti",
     occasion: "everyday",
     colour: "green",
@@ -297,7 +297,7 @@ const PRODUCTS = [
   {
     id: "neelam-silk-co-ord",
     name: "Neelam Silk Co-ord",
-    price: 3699,
+    price: 4199,
     category: "co-ord",
     occasion: "festive",
     colour: "indigo",
@@ -309,7 +309,7 @@ const PRODUCTS = [
   {
     id: "suraj-shibori-shirt",
     name: "Suraj Shibori Shirt",
-    price: 799,
+    price: 1399,
     category: "short-kurti",
     occasion: "everyday",
     colour: "rust",
@@ -321,7 +321,7 @@ const PRODUCTS = [
   {
     id: "safed-gulaab-kurti",
     name: "Safed Gulaab Kurti",
-    price: 799,
+    price: 1399,
     category: "short-kurti",
     occasion: "work",
     colour: "ivory",
@@ -331,21 +331,21 @@ const PRODUCTS = [
     note: "Short enough for jeans, long enough for the office.",
   },
   {
-    id: "neel-lehar-co-ord",
-    name: "Neel Lehar Co-ord",
-    price: 1699,
-    category: "co-ord",
+    id: "neel-lehar-kurti",
+    name: "Neel Lehar Kurti",
+    price: 849,
+    category: "short-kurti",
     occasion: "everyday",
     colour: "indigo",
     sizes: ["M", "L", "XL", "XXL", "XXXL"],
     soldOut: false,
-    images: ["neel-lehar-co-ord-1", "neel-lehar-co-ord-2", "neel-lehar-co-ord-3"],
-    note: "Top and bottom in one print. Nothing to think about in the morning.",
+    images: ["neel-lehar-kurti-1", "neel-lehar-kurti-2", "neel-lehar-kurti-3"],
+    note: "Short enough for jeans, long enough for the office.",
   },
   {
     id: "kalamkari-kali-top",
     name: "Kalamkari Kali Top",
-    price: 799,
+    price: 849,
     category: "short-kurti",
     occasion: "everyday",
     colour: "rust",
@@ -357,7 +357,7 @@ const PRODUCTS = [
   {
     id: "van-booti-kurta-set",
     name: "Van Booti Kurta Set",
-    price: 2450,
+    price: 1499,
     category: "kurta-set",
     occasion: "work",
     colour: "rust",
@@ -369,7 +369,7 @@ const PRODUCTS = [
   {
     id: "neel-bagh-anarkali",
     name: "Neel Bagh Anarkali",
-    price: 2499,
+    price: 2199,
     category: "anarkali",
     occasion: "festive",
     colour: "indigo",
@@ -381,7 +381,7 @@ const PRODUCTS = [
   {
     id: "morni-jacket-set",
     name: "Morni Jacket Set",
-    price: 3150,
+    price: 2849,
     category: "kurta-set",
     occasion: "festive",
     colour: "black",
@@ -393,7 +393,7 @@ const PRODUCTS = [
   {
     id: "gulaabi-phool-co-ord",
     name: "Gulaabi Phool Co-ord",
-    price: 1699,
+    price: 2199,
     category: "co-ord",
     occasion: "festive",
     colour: "pink",
@@ -405,7 +405,7 @@ const PRODUCTS = [
   {
     id: "phool-sarson-cami",
     name: "Phool Sarson Cami",
-    price: 799,
+    price: 699,
     category: "short-kurti",
     occasion: "everyday",
     colour: "green",
@@ -417,7 +417,7 @@ const PRODUCTS = [
   {
     id: "lehariya-lace-halter",
     name: "Lehariya Lace Halter",
-    price: 799,
+    price: 699,
     category: "short-kurti",
     occasion: "everyday",
     colour: "black",
@@ -429,7 +429,7 @@ const PRODUCTS = [
   {
     id: "gulmohar-maxi-dress",
     name: "Gulmohar Maxi Dress",
-    price: 2950,
+    price: 1199,
     category: "dress",
     occasion: "festive",
     colour: "maroon",
@@ -441,7 +441,7 @@ const PRODUCTS = [
   {
     id: "sheesha-kaali-kurti",
     name: "Sheesha Kaali Kurti",
-    price: 799,
+    price: 849,
     category: "short-kurti",
     occasion: "work",
     colour: "black",
