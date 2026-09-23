@@ -14,6 +14,20 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
+<style>
+  /* Hero carousel — video + image */
+  .hero--carousel .hero__slides{position:absolute;inset:0;overflow:hidden}
+  .hero--carousel .hero__slide{position:absolute;inset:0;opacity:0;transition:opacity .7s ease;z-index:0}
+  .hero--carousel .hero__slide.is-active{opacity:1;z-index:1}
+  .hero--carousel .hero__slide picture,
+  .hero--carousel .hero__slide img,
+  .hero--carousel .hero__video{display:block;width:100%;height:100%;object-fit:cover}
+  .hero--carousel .hero__video{background:#000}
+
+  .hero__dots{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);display:flex;gap:10px;z-index:2}
+  .hero__dot{width:9px;height:9px;border-radius:50%;border:1.5px solid rgba(255,255,255,.85);background:rgba(255,255,255,.25);padding:0;cursor:pointer;transition:background .2s ease,transform .2s ease}
+  .hero__dot.is-active{background:#fff;transform:scale(1.15)}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -42,13 +56,30 @@
 
 <main id="main">
 
-  <section class="hero">
-    <div class="hero__media">
-      <picture>
-        <source media="(max-width: 720px)" srcset="assets/img/hero-main-tall-sm.webp 640w, assets/img/hero-main-tall.webp 1010w">
-        <img src="assets/img/hero-main.webp" srcset="assets/img/hero-main-sm.webp 800w, assets/img/hero-main.webp 1600w" alt="A woman in a beige Chulbuli anarkali, block-printed with red roses, standing at a sandstone pillar in Jaipur" fetchpriority="high">
-      </picture>
+  <section class="hero hero--carousel">
+    <div class="hero__slides" data-hero-carousel>
+
+      <div class="hero__slide is-active" data-slide="0">
+        <video class="hero__video" autoplay muted loop playsinline
+               poster="assets/img/hero-video-poster.jpg">
+          <source src="assets/video/hero-video.mp4" type="video/mp4">
+        </video>
+      </div>
+
+      <div class="hero__slide" data-slide="1">
+        <picture>
+          <source media="(max-width: 720px)" srcset="assets/img/hero-main-tall-sm.webp 640w, assets/img/hero-main-tall.webp 1010w">
+          <img src="assets/img/hero-main.webp" srcset="assets/img/hero-main-sm.webp 800w, assets/img/hero-main.webp 1600w" alt="A woman in a beige Chulbuli anarkali, block-printed with red roses, standing at a sandstone pillar in Jaipur" loading="lazy">
+        </picture>
+      </div>
+
     </div>
+
+    <div class="hero__dots" data-hero-dots>
+      <button class="hero__dot is-active" data-goto="0" aria-label="Show video"></button>
+      <button class="hero__dot" data-goto="1" aria-label="Show photo"></button>
+    </div>
+
     <div class="wrap hero__body">
       <h1 class="d1">
         <span class="mask"><span>Rooted in</span></span>
@@ -173,6 +204,39 @@
 
 <script src="assets/js/products.js"></script>
 <script src="assets/js/app.js"></script>
-<script>document.getElementById("yr").textContent=new Date().getFullYear();</script>
+<script>
+document.getElementById("yr").textContent=new Date().getFullYear();
+
+// Hero carousel — video slide + image slide
+(function () {
+  var root = document.querySelector('[data-hero-carousel]');
+  if (!root) return;
+  var slides = root.querySelectorAll('.hero__slide');
+  var dots = document.querySelectorAll('[data-hero-dots] .hero__dot');
+  var i = 0, timer;
+
+  function show(n) {
+    i = n;
+    slides.forEach(function (s, idx) { s.classList.toggle('is-active', idx === n); });
+    dots.forEach(function (d, idx) { d.classList.toggle('is-active', idx === n); });
+  }
+
+  function next() { show((i + 1) % slides.length); }
+
+  function restart() {
+    clearInterval(timer);
+    timer = setInterval(next, 6000);
+  }
+
+  dots.forEach(function (d) {
+    d.addEventListener('click', function () {
+      show(parseInt(d.dataset.goto, 10));
+      restart();
+    });
+  });
+
+  restart();
+})();
+</script>
 </body>
 </html>
