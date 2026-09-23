@@ -170,7 +170,8 @@ body[data-menu="open"] .menu a { opacity: 1; transform: none; transition-delay: 
 /* -------------------------------------------------------------------- hero */
 
 .hero { position: relative; height: 100svh; min-height: 560px; display: flex; align-items: flex-end; overflow: hidden; }
-.hero--short { height: 62svh; min-height: 420px; }
+.hero--short { height: 92svh; min-height: 640px; }
+.hero--short:not(.hero--crew) .hero__media img { object-position: 50% 18%; }
 .hero--crew .hero__media img { object-position: 50% 22%; }
 .hero--crew .hero__media::after { background: linear-gradient(180deg, rgba(20,11,3,.5) 0%, rgba(20,11,3,.05) 34%, rgba(20,11,3,.15) 50%, rgba(20,11,3,.86) 100%); }
 .hero__media { position: absolute; inset: 0; }
