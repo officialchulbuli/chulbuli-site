@@ -303,9 +303,7 @@ body[data-menu="open"] .menu a { opacity: 1; transform: none; transition-delay: 
   display: grid; gap: 20px; position: relative;
 }
 @media (min-width: 780px) {
-  .duo-offset { grid-template-columns: 1.1fr .9fr; align-items: end; gap: 32px; }
-  .duo-offset .figure:first-child { margin-bottom: 8%; }
-  .duo-offset .figure:last-child { margin-top: 14%; }
+  .duo-offset { grid-template-columns: 1.1fr .9fr; align-items: start; gap: 32px; }
 }
 
 .wave-divider { display: block; width: 100%; height: clamp(40px, 8vw, 90px); margin-top: -1px; }
