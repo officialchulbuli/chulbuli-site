@@ -429,7 +429,7 @@ const PRODUCTS = [
   {
     id: "samandar-kurta-set",
     name: "Samandar Kurta Set",
-    price: 2099,
+    price: 1899,
     category: "co-ord",
     occasion: "work",
     colour: "teal",
@@ -441,7 +441,7 @@ const PRODUCTS = [
   {
     id: "marun-saadgi-kurta",
     name: "Marun Saadgi Kurta",
-    price: 899,
+    price: 1299,
     category: "kurta",
     occasion: "work",
     colour: "maroon",
@@ -465,7 +465,7 @@ const PRODUCTS = [
   {
     id: "geru-ajrakh-set",
     name: "Geru Ajrakh Set",
-    price: 1799,
+    price: 1999,
     category: "co-ord",
     occasion: "work",
     colour: "rust",
@@ -477,7 +477,7 @@ const PRODUCTS = [
   {
     id: "mehndi-sheesha-set",
     name: "Mehndi Sheesha Set",
-    price: 2899,
+    price: 2499,
     category: "kurta-set",
     occasion: "festive",
     colour: "olive",
@@ -489,7 +489,7 @@ const PRODUCTS = [
   {
     id: "chakri-co-ord",
     name: "Chakri Co-ord",
-    price: 1799,
+    price: 1899,
     category: "co-ord",
     occasion: "work",
     colour: "rust",
@@ -501,7 +501,7 @@ const PRODUCTS = [
   {
     id: "raat-buta-anarkali",
     name: "Raat Buta Anarkali",
-    price: 2399,
+    price: 2699,
     category: "anarkali",
     occasion: "festive",
     colour: "indigo",
@@ -513,7 +513,7 @@ const PRODUCTS = [
   {
     id: "kesar-booti-kurti",
     name: "Kesar Booti Kurti",
-    price: 699,
+    price: 899,
     category: "short-kurti",
     occasion: "everyday",
     colour: "rust",
@@ -525,7 +525,7 @@ const PRODUCTS = [
   {
     id: "neel-genda-kurta",
     name: "Neel Genda Kurta",
-    price: 999,
+    price: 1199,
     category: "kurta",
     occasion: "work",
     colour: "indigo",
@@ -537,7 +537,7 @@ const PRODUCTS = [
   {
     id: "aasmani-booti-set",
     name: "Aasmani Booti Set",
-    price: 999,
+    price: 1699,
     category: "co-ord",
     occasion: "everyday",
     colour: "indigo",
@@ -549,7 +549,7 @@ const PRODUCTS = [
   {
     id: "kaali-pintuck-co-ord",
     name: "Kaali Pintuck Co-ord",
-    price: 1599,
+    price: 1799,
     category: "co-ord",
     occasion: "work",
     colour: "black",
@@ -561,7 +561,7 @@ const PRODUCTS = [
   {
     id: "jamuni-chhaap-kurta",
     name: "Jamuni Chhaap Kurta",
-    price: 1699,
+    price: 1299,
     category: "kurta",
     occasion: "everyday",
     colour: "plum",
@@ -573,7 +573,7 @@ const PRODUCTS = [
   {
     id: "chandni-kurti",
     name: "Chandni Kurti",
-    price: 699,
+    price: 999,
     category: "short-kurti",
     occasion: "everyday",
     colour: "black",
@@ -585,7 +585,7 @@ const PRODUCTS = [
   {
     id: "hari-lehar-kurti",
     name: "Hari Lehar Kurti",
-    price: 699,
+    price: 999,
     category: "short-kurti",
     occasion: "work",
     colour: "green",
@@ -597,7 +597,7 @@ const PRODUCTS = [
   {
     id: "haldi-co-ord",
     name: "Haldi Co-ord",
-    price: 1299,
+    price: 1699,
     category: "co-ord",
     occasion: "everyday",
     colour: "mustard",
@@ -609,7 +609,7 @@ const PRODUCTS = [
   {
     id: "hara-ajrakh-set",
     name: "Hara Ajrakh Set",
-    price: 2399,
+    price: 1999,
     category: "co-ord",
     occasion: "festive",
     colour: "green",
@@ -621,7 +621,7 @@ const PRODUCTS = [
   {
     id: "neel-dori-kurta-set",
     name: "Neel Dori Kurta Set",
-    price: 2799,
+    price: 2499,
     category: "kurta-set",
     occasion: "festive",
     colour: "indigo",
@@ -633,7 +633,7 @@ const PRODUCTS = [
   {
     id: "hara-bagicha-kurti",
     name: "Hara Bagicha Kurti",
-    price: 749,
+    price: 999,
     category: "short-kurti",
     occasion: "everyday",
     colour: "green",
@@ -645,7 +645,7 @@ const PRODUCTS = [
   {
     id: "nimbu-kurta-set",
     name: "Nimbu Kurta Set",
-    price: 2399,
+    price: 2299,
     category: "kurta-set",
     occasion: "festive",
     colour: "mustard",
@@ -657,7 +657,7 @@ const PRODUCTS = [
   {
     id: "aasmani-kadhai-set",
     name: "Aasmani Kadhai Set",
-    price: 2099,
+    price: 1899,
     category: "co-ord",
     occasion: "work",
     colour: "indigo",
@@ -669,7 +669,7 @@ const PRODUCTS = [
   {
     id: "saanjh-phool-set",
     name: "Saanjh Phool Set",
-    price: 1399,
+    price: 1799,
     category: "co-ord",
     occasion: "everyday",
     colour: "indigo",
@@ -681,7 +681,7 @@ const PRODUCTS = [
   {
     id: "gulaabi-booti-kurti",
     name: "Gulaabi Booti Kurti",
-    price: 699,
+    price: 899,
     category: "short-kurti",
     occasion: "everyday",
     colour: "pink",
@@ -693,7 +693,7 @@ const PRODUCTS = [
   {
     id: "neel-angrakha-set",
     name: "Neel Angrakha Set",
-    price: 2599,
+    price: 2699,
     category: "kurta-set",
     occasion: "festive",
     colour: "indigo",
@@ -705,7 +705,7 @@ const PRODUCTS = [
   {
     id: "neel-pintuck-kurta",
     name: "Neel Pintuck Kurta",
-    price: 1049,
+    price: 1299,
     category: "kurta",
     occasion: "work",
     colour: "indigo",
@@ -717,7 +717,7 @@ const PRODUCTS = [
   {
     id: "rani-booti-kurti",
     name: "Rani Booti Kurti",
-    price: 699,
+    price: 899,
     category: "short-kurti",
     occasion: "everyday",
     colour: "pink",
@@ -729,7 +729,7 @@ const PRODUCTS = [
   {
     id: "mehndi-bandhej-co-ord",
     name: "Mehndi Bandhej Co-ord",
-    price: 2499,
+    price: 2299,
     category: "co-ord",
     occasion: "festive",
     colour: "olive",
@@ -741,7 +741,7 @@ const PRODUCTS = [
   {
     id: "mitti-applique-set",
     name: "Mitti Applique Set",
-    price: 2899,
+    price: 2199,
     category: "kurta-set",
     occasion: "festive",
     colour: "rust",
@@ -761,30 +761,6 @@ const PRODUCTS = [
     soldOut: false,
     images: ["samudri-phool-cami-1", "samudri-phool-cami-2", "samudri-phool-cami-3"],
     note: "Sage cotton with tiny florals, thin straps. Worn easy over jeans.",
-  },
-  {
-    id: "raah-lehariya-halter",
-    name: "Raah Lehariya Halter",
-    price: 699,
-    category: "short-kurti",
-    occasion: "everyday",
-    colour: "olive",
-    sizes: ["M", "L", "XL", "XXL", "XXXL"],
-    soldOut: false,
-    images: ["raah-lehariya-halter-1", "raah-lehariya-halter-2", "raah-lehariya-halter-3"],
-    note: "Same laced-back cut as the Lehariya, in an olive-and-black stripe.",
-  },
-  {
-    id: "maroon-utsav-dress",
-    name: "Maroon Utsav Dress",
-    price: 1399,
-    category: "dress",
-    occasion: "festive",
-    colour: "maroon",
-    sizes: ["M", "L", "XL", "XXL", "XXXL"],
-    soldOut: false,
-    images: ["maroon-utsav-dress-1", "maroon-utsav-dress-2", "maroon-utsav-dress-3"],
-    note: "Gold block print on maroon, spaghetti straps and a gathered waist.",
   },
 ];
 
