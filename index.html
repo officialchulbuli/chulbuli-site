@@ -12,25 +12,34 @@
 <link rel="icon" href="assets/img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
-<style>
-  /* Hero carousel — video + image */
-  .hero--carousel .hero__slides{position:absolute;inset:0;overflow:hidden}
-  .hero--carousel .hero__slide{position:absolute;inset:0;opacity:0;transition:opacity .7s ease;z-index:0}
-  .hero--carousel .hero__slide.is-active{opacity:1;z-index:1}
-  .hero--carousel .hero__slide picture,
-  .hero--carousel .hero__slide img,
-  .hero--carousel .hero__video{display:block;width:100%;height:100%;object-fit:cover}
-  .hero--carousel .hero__video{background:#000}
-
-  .hero__dots{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);display:flex;gap:10px;z-index:2}
-  .hero__dot{width:9px;height:9px;border-radius:50%;border:1.5px solid rgba(255,255,255,.85);background:rgba(255,255,255,.25);padding:0;cursor:pointer;transition:background .2s ease,transform .2s ease}
-  .hero__dot.is-active{background:#fff;transform:scale(1.15)}
-</style>
+<link rel="stylesheet" href="assets/css/home.css">
 </head>
-<body>
+<body class="is-home">
 <a class="skip-link" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="buti" viewBox="0 0 40 40">
+      <g fill="currentColor">
+        <ellipse cx="20" cy="8.5" rx="3.6" ry="7"/>
+        <ellipse cx="20" cy="8.5" rx="3.6" ry="7" transform="rotate(45 20 20)"/>
+        <ellipse cx="20" cy="8.5" rx="3.6" ry="7" transform="rotate(90 20 20)"/>
+        <ellipse cx="20" cy="8.5" rx="3.6" ry="7" transform="rotate(135 20 20)"/>
+        <ellipse cx="20" cy="8.5" rx="3.6" ry="7" transform="rotate(180 20 20)"/>
+        <ellipse cx="20" cy="8.5" rx="3.6" ry="7" transform="rotate(225 20 20)"/>
+        <ellipse cx="20" cy="8.5" rx="3.6" ry="7" transform="rotate(270 20 20)"/>
+        <ellipse cx="20" cy="8.5" rx="3.6" ry="7" transform="rotate(315 20 20)"/>
+      </g>
+      <circle cx="20" cy="20" r="5" fill="var(--buti-eye, #F5F0E8)"/>
+      <circle cx="20" cy="20" r="2.2" fill="currentColor"/>
+    </symbol>
+    <symbol id="arch-line" viewBox="0 0 100 140" preserveAspectRatio="none" overflow="visible">
+      <path d="M0 140 L0 62 L6 62 A11.46 11.46 0 0 1 9.17 43.16 A11.46 11.46 0 0 1 18.32 26.39 A11.46 11.46 0 0 1 32.44 13.53 A11.46 11.46 0 0 1 50.00 6.00 A11.46 11.46 0 0 1 67.56 13.53 A11.46 11.46 0 0 1 81.68 26.39 A11.46 11.46 0 0 1 90.83 43.16 A11.46 11.46 0 0 1 94.00 62.00 L100 62 L100 140" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    </symbol>
+  </defs>
+</svg>
 
 <header class="masthead">
   <div class="wrap masthead__inner">
@@ -54,107 +63,156 @@
   <a href="https://wa.me/919256220997" target="_blank" rel="noopener" style="--i:3">WhatsApp</a>
 </nav>
 
-<main id="main">
+<main id="main" class="home">
 
-  <section class="hero hero--carousel">
-    <div class="hero__slides" data-hero-carousel>
-
-      <div class="hero__slide is-active" data-slide="0">
-        <video class="hero__video" autoplay muted loop playsinline
-               poster="assets/img/hero-video-poster.jpg">
-          <source src="assets/hero-video.mp4" type="video/mp4">
-        </video>
+  <!-- 1. Hero: full-bleed film that narrows into a haveli arch on scroll -->
+  <section class="h-hero" data-hero aria-label="Chulbuli">
+    <div class="h-stage">
+      <div class="h-window" data-window>
+        <div class="h-slide is-active" data-slide>
+          <video class="h-media" autoplay muted loop playsinline preload="auto" poster="assets/img/hero-video-poster.jpg">
+            <source src="assets/hero-video.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="h-slide" data-slide>
+          <picture>
+            <source media="(max-width: 720px)" srcset="assets/img/hero-main-tall-sm.webp 640w, assets/img/hero-main-tall.webp 1010w">
+            <img class="h-media" src="assets/img/hero-main.webp" srcset="assets/img/hero-main-sm.webp 800w, assets/img/hero-main.webp 1600w" alt="A woman in a beige Chulbuli anarkali, block-printed with red roses, standing at a sandstone pillar in Jaipur">
+          </picture>
+        </div>
+        <div class="h-shade" data-shade></div>
       </div>
 
-      <div class="hero__slide" data-slide="1">
-        <picture>
-          <source media="(max-width: 720px)" srcset="assets/img/hero-main-tall-sm.webp 640w, assets/img/hero-main-tall.webp 1010w">
-          <img src="assets/img/hero-main.webp" srcset="assets/img/hero-main-sm.webp 800w, assets/img/hero-main.webp 1600w" alt="A woman in a beige Chulbuli anarkali, block-printed with red roses, standing at a sandstone pillar in Jaipur" loading="lazy">
-        </picture>
+      <svg class="h-frame" data-frame aria-hidden="true"><use href="#arch-line"/></svg>
+
+      <div class="h-copy wrap" data-hero-copy>
+        <h1 class="h-title">
+          <span class="ln"><span style="--i:0">Rooted in</span></span>
+          <span class="ln"><span style="--i:1">Jaipur.</span></span>
+        </h1>
+        <p class="h-lede">Short kurtis, kurta sets and anarkalis from the block printers and karigars of Jaipur. The whole rack, not just what fits on Instagram.</p>
+        <div class="h-actions">
+          <a class="h-btn mag" href="collection.html">See the collection</a>
+          <div class="h-dots" role="tablist" aria-label="Hero slides">
+            <button class="h-dot is-active" role="tab" aria-selected="true" aria-label="Show film" data-goto="0"><i></i></button>
+            <button class="h-dot" role="tab" aria-selected="false" aria-label="Show photo" data-goto="1"><i></i></button>
+          </div>
+        </div>
       </div>
 
-    </div>
+      <div class="h-aside h-aside--l" data-aside>
+        <p class="h-aside__big">Printed by hand,</p>
+        <p class="h-aside__small">Wooden blocks and natural dyes, from the printing towns of Sanganer and Bagru.</p>
+      </div>
+      <div class="h-aside h-aside--r" data-aside>
+        <p class="h-aside__big">picked by hand.</p>
+        <p class="h-aside__small"><span data-count>70</span> pieces on the rack right now. Pick yours, then order on WhatsApp.</p>
+      </div>
+      <p class="h-caption" data-caption>Printed by hand,<br>picked by hand.</p>
 
-    <div class="hero__dots" data-hero-dots>
-      <button class="hero__dot is-active" data-goto="0" aria-label="Show video"></button>
-      <button class="hero__dot" data-goto="1" aria-label="Show photo"></button>
-    </div>
-
-    <div class="wrap hero__body">
-      <h1 class="d1">
-        <span class="mask"><span>Rooted in</span></span>
-        <span class="mask"><span style="--delay:90ms">Jaipur.</span></span>
-      </h1>
-      <p class="lede">Short kurtis, kurta sets and anarkalis from the block printers and karigars of Jaipur. The whole rack, not just what fits on Instagram.</p>
-      <a class="btn btn--light" href="collection.html">See the collection <span class="btn__arrow" aria-hidden="true">&rarr;</span></a>
+      <div class="h-cue" data-cue aria-hidden="true"><span>Scroll</span><i></i></div>
     </div>
   </section>
 
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee__track">
-      <span>Hand block printed</span><span>&middot;</span><span>Real bandhani</span><span>&middot;</span><span>Cotton that breathes</span><span>&middot;</span><span>Jaipur karigars</span><span>&middot;</span>
-      <span>Hand block printed</span><span>&middot;</span><span>Real bandhani</span><span>&middot;</span><span>Cotton that breathes</span><span>&middot;</span><span>Jaipur karigars</span><span>&middot;</span>
+  <!-- 2. Print strip -->
+  <div class="mq" data-marquee aria-hidden="true">
+    <div class="mq-track" data-marquee-track>
+      <span>Hand block printed</span><svg class="mq-buti"><use href="#buti"/></svg>
+      <span>Real bandhani</span><svg class="mq-buti"><use href="#buti"/></svg>
+      <span>Cotton that breathes</span><svg class="mq-buti"><use href="#buti"/></svg>
+      <span>Jaipur karigars</span><svg class="mq-buti"><use href="#buti"/></svg>
+      <span>Hand block printed</span><svg class="mq-buti"><use href="#buti"/></svg>
+      <span>Real bandhani</span><svg class="mq-buti"><use href="#buti"/></svg>
+      <span>Cotton that breathes</span><svg class="mq-buti"><use href="#buti"/></svg>
+      <span>Jaipur karigars</span><svg class="mq-buti"><use href="#buti"/></svg>
     </div>
   </div>
 
-  <section class="sec sec--first wrap">
-    <div class="sec-head">
-      <div data-reveal>
-        <p class="eyebrow">The Jaipur Luxe drop</p>
-        <h2 class="d2" style="margin-top:12px">New this month</h2>
+  <!-- 3. New stock on a swinging rail -->
+  <section class="rk" data-rack aria-labelledby="rk-title">
+    <div class="rk-sticky">
+      <div class="rk-head wrap">
+        <div>
+          <h2 class="rk-title" id="rk-title">New on the rack</h2>
+          <p class="rk-sub">Just in from Jaipur. Keep scrolling to walk along the rail.</p>
+        </div>
+        <a class="rk-all" href="collection.html">See all <span data-count>70</span> pieces</a>
       </div>
-      <a class="tlink" href="collection.html" data-reveal>View All</a>
+      <div class="rk-viewport" data-rack-viewport>
+        <ul class="rk-track" data-rack-track></ul>
+      </div>
     </div>
-    <div class="grid" data-featured></div>
   </section>
 
-  <section class="hero hero--short hero--crew" data-reveal>
-    <div class="hero__media">
+  <!-- 4. Shop by category -->
+  <section class="cat wrap" aria-labelledby="cat-title">
+    <div class="sec-intro">
+      <h2 class="sec-title" id="cat-title">Shop by what you need</h2>
+      <p class="sec-sub">From a Tuesday kurti to a wedding anarkali.</p>
+    </div>
+    <ul class="cat-list" data-cats></ul>
+  </section>
+  <div class="cat-float" data-cat-float aria-hidden="true"></div>
+
+  <!-- 5. Crew -->
+  <section class="crew" data-crew aria-labelledby="crew-title">
+    <div class="crew-media">
       <picture>
         <source media="(max-width: 720px)" srcset="assets/img/hero-crew-sm.webp 760w, assets/img/hero-crew.webp 1400w">
-        <img src="assets/img/hero-crew.webp" srcset="assets/img/hero-crew-sm.webp 760w, assets/img/hero-crew.webp 1400w" alt="Four women in different Chulbuli pieces — black jacket set, red bandhani, beige floral anarkali, magenta co-ord — standing together in a Jaipur haveli" loading="lazy">
+        <img src="assets/img/hero-crew.webp" srcset="assets/img/hero-crew-sm.webp 760w, assets/img/hero-crew.webp 1400w" alt="Four women in different Chulbuli pieces — black jacket set, red bandhani, beige floral anarkali, magenta co-ord — standing together in a Jaipur haveli" loading="lazy" data-crew-img>
       </picture>
     </div>
-    <div class="wrap hero__body">
-      <p class="eyebrow" style="color:rgba(255,255,255,.7);font-size:1rem;font-weight:500">Same rack, four mornings</p>
-      <h2 class="d2" style="color:#fff;margin-top:10px;font-size:clamp(1.33rem,3.22vw,2.17rem)">Wear it your way</h2>
-      <p class="lede" style="color:rgba(255,255,255,.88);margin-top:14px">One shade for the office, one for a wedding, one for a Tuesday that needs a little more colour. Pick yours.</p>
+    <div class="crew-body wrap">
+      <p class="crew-kicker">Same rack, four mornings</p>
+      <h2 class="crew-title" id="crew-title">Wear it your way</h2>
+      <p class="crew-text">One shade for the office, one for a wedding, one for a Tuesday that needs a little more colour. Pick yours.</p>
     </div>
   </section>
 
-  <section class="panel-olive sec" data-reveal>
-    <div class="wrap split">
-      <div class="figure" data-cursor="Our story">
-        <a href="about.html"><img src="assets/img/neel-bagh-anarkali-2.webp" alt="A Jaipur dhurrie laid out on grass" loading="lazy"></a>
+  <!-- 6. Lookbook -->
+  <section class="look" data-look aria-labelledby="look-title">
+    <div class="wrap">
+      <div class="sec-intro">
+        <h2 class="sec-title" id="look-title">The lookbook</h2>
+        <p class="sec-sub">Every piece, worn and moving. Tap a photo to see it up close.</p>
       </div>
+      <div class="look-cols" data-look-cols></div>
+    </div>
+  </section>
+
+  <!-- 7. Story -->
+  <section class="story wrap" aria-labelledby="story-title">
+    <h2 class="sr-only" id="story-title">Why we started</h2>
+    <svg class="story-buti" data-story-buti aria-hidden="true"><use href="#buti"/></svg>
+    <p class="story-text" data-ink>Chulbuli means lively. A little mischievous, never quite still. We pick every piece by hand from the block printers and karigars of Jaipur, then tell you the truth about the fabric.</p>
+    <a class="h-btn h-btn--ink mag" href="about.html">Read our story</a>
+  </section>
+
+  <!-- 8. Ordering -->
+  <section class="wa" aria-labelledby="wa-title">
+    <div class="wrap wa-grid">
       <div>
-        <p class="eyebrow">Why we started</p>
-        <h2 class="d3" style="margin:14px 0 18px">We want every woman to feel Chulbuli, in Chulbuli, by Chulbuli.</h2>
-        <p class="lede">Chulbuli means lively. A little mischievous, never quite still. We started because good Jaipur cotton kept getting lost between overpriced boutiques and unwearable fast fashion.</p>
-        <a class="btn btn--quiet" style="margin-top:26px" href="about.html">Read our story <span class="btn__arrow" aria-hidden="true">&rarr;</span></a>
+        <h2 class="wa-title" id="wa-title">Order in one message</h2>
+        <p class="wa-sub">No sign-ups and no forms. Your bag turns into a single WhatsApp message.</p>
+        <ol class="wa-steps">
+          <li><div><h3>Pick what you love</h3><p>Add pieces and sizes to your bag on the site.</p></div></li>
+          <li><div><h3>Send us the message</h3><p>We write it for you. One tap opens WhatsApp.</p></div></li>
+          <li><div><h3>Pay by UPI, we ship</h3><p>We confirm stock, you pay, it ships the same or next day.</p></div></li>
+        </ol>
+        <a class="h-btn mag" href="collection.html">Build your bag</a>
+      </div>
+      <div class="chat" data-chat aria-hidden="true">
+        <div class="chat-head">
+          <span class="chat-avatar"><img src="assets/img/logo.png" alt=""></span>
+          <span><b>Chulbuli</b><small>Usually replies within the hour</small></span>
+        </div>
+        <div class="chat-body" data-chat-body></div>
       </div>
     </div>
   </section>
 
-  <section class="sec">
-    <div class="wrap sec-head">
-      <div data-reveal>
-        <p class="eyebrow">Everyday edit</p>
-        <h2 class="d2" style="margin-top:12px">For the ordinary Tuesday</h2>
-      </div>
-      <a class="eyebrow tlink" href="collection.html" data-reveal>View All</a>
-    </div>
-    <div class="rail" data-rail></div>
-  </section>
-
-  <section class="panel-ink sec doodle-panel">
-    <div class="wrap" style="max-width:640px;text-align:center" data-reveal>
-      <p class="eyebrow" style="color:rgba(245,240,232,.55)">No cart. No chaos.</p>
-      <h2 class="d2" style="margin-top:12px">Order on WhatsApp</h2>
-      <p class="lede" style="margin:16px auto 0">No sign-ups, no forms to fill. Pick what you love, and we turn it into one message you send us.</p>
-      <a class="btn btn--light" style="margin-top:30px" href="collection.html">Build your bag <span class="btn__arrow" aria-hidden="true">&rarr;</span></a>
-    </div>
-  </section>
+  <!-- Kept empty so the shared app.js finds the hooks it expects. Safe to remove once app.js is checked. -->
+  <div hidden aria-hidden="true"><div data-featured></div><div data-rail></div></div>
 
 </main>
 
@@ -204,39 +262,7 @@
 
 <script src="assets/js/products.js"></script>
 <script src="assets/js/app.js"></script>
-<script>
-document.getElementById("yr").textContent=new Date().getFullYear();
-
-// Hero carousel — video slide + image slide
-(function () {
-  var root = document.querySelector('[data-hero-carousel]');
-  if (!root) return;
-  var slides = root.querySelectorAll('.hero__slide');
-  var dots = document.querySelectorAll('[data-hero-dots] .hero__dot');
-  var i = 0, timer;
-
-  function show(n) {
-    i = n;
-    slides.forEach(function (s, idx) { s.classList.toggle('is-active', idx === n); });
-    dots.forEach(function (d, idx) { d.classList.toggle('is-active', idx === n); });
-  }
-
-  function next() { show((i + 1) % slides.length); }
-
-  function restart() {
-    clearInterval(timer);
-    timer = setInterval(next, 6000);
-  }
-
-  dots.forEach(function (d) {
-    d.addEventListener('click', function () {
-      show(parseInt(d.dataset.goto, 10));
-      restart();
-    });
-  });
-
-  restart();
-})();
-</script>
+<script src="assets/js/home.js"></script>
+<script>document.getElementById("yr").textContent=new Date().getFullYear();</script>
 </body>
 </html>
