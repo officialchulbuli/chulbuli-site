@@ -8,11 +8,16 @@
 <meta name="description" content="Chulbuli is Jaipur ethnic wear picked by hand from block printers and karigars.">
 <meta property="og:title" content="Our story — Chulbuli">
 <meta property="og:description" content="Chulbuli is Jaipur ethnic wear picked by hand from block printers and karigars.">
-<meta property="og:image" content="assets/img/phulwari-anarkali-1.webp">
+<meta property="og:image" content="assets/img/crew-courtyard.webp">
 <link rel="icon" href="assets/img/logo.png">
+<script>
+  (function () { try { var t = localStorage.getItem("chulbuli-theme");
+    if (t !== "dark" && t !== "light") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t); } catch (e) {} })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -43,7 +48,7 @@
 <main id="main">
 
   <section class="hero hero--short">
-    <div class="hero__media"><img src="assets/img/raat-rani-set-1.webp" alt="A woman in a maroon Chulbuli kurta set with a block-printed dupatta, standing in a Jaipur archway" fetchpriority="high"></div>
+    <div class="hero__media"><img src="assets/img/crew-courtyard.webp" srcset="assets/img/crew-courtyard-sm.webp 1000w, assets/img/crew-courtyard.webp 2000w" sizes="100vw" alt="Five women in Chulbuli kurtas and co-ords in a Jaipur haveli courtyard" fetchpriority="high" style="object-position:50% 30%"></div>
     <div class="wrap hero__body">
       <h1 class="d2">
         <span class="mask"><span>Rooted in craft.</span></span>
@@ -71,8 +76,8 @@
 
   <section class="wrap" style="padding-bottom:clamp(60px,12vw,130px)">
     <div class="duo-offset">
-      <div class="figure" data-reveal><img src="assets/img/neelam-silk-co-ord-1.webp" alt="A woman in a navy Chulbuli silk co-ord, hands on hips, in a Jaipur haveli" loading="lazy"></div>
-      <div class="figure" data-reveal style="--delay:120ms"><img src="assets/img/marun-sitara-kurti-1.webp" alt="A woman in a maroon Chulbuli kurti standing in a sandstone courtyard" loading="lazy"></div>
+      <div class="figure" data-reveal><img src="assets/img/crew-archway-sm.webp" alt="Five women in Chulbuli pieces under a carved haveli archway" loading="lazy"></div>
+      <div class="figure" data-reveal style="--delay:120ms"><img src="assets/img/crew-stairs-sm.webp" alt="Five women laughing together on haveli steps in Chulbuli pieces" loading="lazy"></div>
     </div>
   </section>
 
@@ -83,7 +88,7 @@
   <section class="panel-olive sec" style="padding-top:0">
     <div class="wrap split">
       <h2 class="d3" data-reveal>Three things we are honest about</h2>
-      <div style="display:grid;gap:26px" data-reveal style="--delay:120ms">
+      <div style="display:grid;gap:26px;--delay:120ms" data-reveal>
         <div>
           <h3 style="font-size:1.2rem">We do not take returns</h3>
           <p class="lede" style="margin-top:7px">Small brand, thin margins. Instead we publish real garment measurements and answer every sizing question before you order.</p>
@@ -146,6 +151,7 @@
   <div class="drawer__foot"></div>
 </aside>
 
+<script src="assets/js/theme.js"></script>
 <script src="assets/js/products.js"></script>
 <script src="assets/js/app.js"></script>
 <script>document.getElementById("yr").textContent=new Date().getFullYear();</script>

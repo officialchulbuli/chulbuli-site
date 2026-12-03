@@ -464,3 +464,107 @@ body[data-leaving="true"] { opacity: 0; }
   .mask > span { transform: none; }
   .cursor { display: none; }
 }
+/* ==========================================================================
+   v3 — THEMES + PREMIUM REFINEMENTS (sitewide)
+   Light: Jaipur paper.  Dark: indigo night, the colour of the dye vat.
+   ========================================================================== */
+
+:root {
+  --cream: #F5F0E8;          /* text on photos and dark panels, both themes */
+  --night: #201205;          /* text on cream buttons, both themes */
+  --deep:  #201205;          /* footer and dark panels */
+  --card:  #EFE7DA;          /* image placeholder */
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --paper:      #121729;
+  --paper-warm: #1A2039;
+  --ink:        #F1E8DA;
+  --ink-soft:   #A9A5A7;
+  --rust:       #E38C52;
+  --olive:      #222A4A;
+  --hair:       rgba(241,232,218,.13);
+  --deep:       #0A0E1C;
+  --card:       #1E2542;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper:      #121729;
+    --paper-warm: #1A2039;
+    --ink:        #F1E8DA;
+    --ink-soft:   #A9A5A7;
+    --rust:       #E38C52;
+    --olive:      #222A4A;
+    --hair:       rgba(241,232,218,.13);
+    --deep:       #0A0E1C;
+    --card:       #1E2542;
+    color-scheme: dark;
+  }
+}
+
+::selection { background: var(--rust); color: #fff; }
+
+/* type: calmer, lighter, smaller */
+h1, h2, h3 { font-weight: 400; letter-spacing: -.02em; }
+.d1 { font-size: clamp(1.9rem, 4.2vw, 3.4rem); line-height: 1.04; font-weight: 300; letter-spacing: -.035em; }
+.d2 { font-size: clamp(1.7rem, 3.6vw, 2.8rem); line-height: 1.06; font-weight: 300; letter-spacing: -.03em; }
+.d3 { font-size: clamp(1.35rem, 2.6vw, 1.9rem); line-height: 1.15; font-weight: 400; }
+.eyebrow { text-transform: none; letter-spacing: 0; font-size: .9rem; }
+
+/* buttons */
+.btn { min-height: 50px; padding: 0 26px; font-size: .9rem; letter-spacing: .01em; }
+.btn--light { background: var(--cream); color: var(--night); }
+.btn--light:hover { background: var(--rust); color: #fff; }
+
+/* header: theme switch */
+.theme-btn {
+  width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
+  color: inherit; transition: background .3s var(--ease), transform .5s var(--ease);
+}
+.theme-btn:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+.theme-btn:active { transform: rotate(-25deg) scale(.92); }
+.theme-btn svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.theme-btn .i-moon { fill: currentColor; stroke: none; }
+.theme-btn .i-sun { display: none; }
+:root[data-theme="dark"] .theme-btn .i-sun { display: block; }
+:root[data-theme="dark"] .theme-btn .i-moon { display: none; }
+.masthead__right { gap: 10px; }
+@media (min-width: 760px) { .masthead__right { gap: 16px; } }
+
+/* logo follows the theme (it's a dark mark on a transparent background) */
+:root[data-theme="dark"] .brand img { filter: brightness(0) invert(.93); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .brand img { filter: brightness(0) invert(.93); } }
+
+/* dark panels and footer stay dark in both themes */
+.panel-olive, .panel-olive h2, .panel-olive h3 { color: var(--cream); }
+.panel-ink, .footer { background: var(--deep); color: var(--cream); }
+.panel-ink h2, .panel-ink h3, .footer h3 { color: var(--cream); }
+
+/* product cards: taller frame, focus on the face */
+.card__media { aspect-ratio: 2 / 3; border-radius: 3px; background: var(--card); }
+.card__media img { object-position: 50% 9%; }
+.card__tag { border-radius: 999px; left: 10px; bottom: auto; top: 10px; letter-spacing: 0; text-transform: none; font-size: .74rem; font-weight: 600; padding: 7px 11px; }
+.card__body { padding-top: 14px; }
+.card__name { font-size: clamp(.98rem, 1.5vw, 1.1rem); font-weight: 500; letter-spacing: -.005em; }
+.card__price { font-size: .86rem; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.grid { gap: 40px 12px; }
+@media (min-width: 720px)  { .grid { gap: 54px 18px; } }
+@media (min-width: 1180px) { .grid { gap: 66px 22px; } }
+
+/* product page: all photos, faces in frame, 2 x 2 on desktop */
+.pdp__gallery img { aspect-ratio: 3 / 4; object-position: 50% 10%; background: var(--card); }
+@media (min-width: 900px) {
+  .pdp__gallery { gap: 10px; }
+  .pdp__gallery img:first-child { grid-column: auto; }
+  .pdp__gallery img:first-child:nth-last-child(odd) { grid-column: 1 / -1; aspect-ratio: 4 / 5; }
+}
+
+/* bag thumbnails */
+.bag-item img { object-position: 50% 10%; }
+
+/* theme switch animation (see theme.js) */
+html.theme-vt::view-transition-old(root),
+html.theme-vt::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html.theme-vt::view-transition-old(root) { z-index: 1; }
+html.theme-vt::view-transition-new(root) { z-index: 2; }

@@ -5,14 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F5F0E8">
 <title>Chulbuli — Jaipur ethnic wear for every day</title>
-<meta name="description" content="Short kurtis, kurta sets and anarkalis sourced from Jaipur. Browse the full rack, then order on WhatsApp.">
+<meta name="description" content="Short kurtis, kurta sets, co-ords and anarkalis sourced from Jaipur. Browse the full rack, then order on WhatsApp.">
 <meta property="og:title" content="Chulbuli — Jaipur ethnic wear for every day">
-<meta property="og:description" content="Short kurtis, kurta sets and anarkalis sourced from Jaipur. Browse the full rack, then order on WhatsApp.">
-<meta property="og:image" content="assets/img/phulwari-anarkali-1.webp">
+<meta property="og:description" content="Short kurtis, kurta sets, co-ords and anarkalis sourced from Jaipur. Browse the full rack, then order on WhatsApp.">
+<meta property="og:image" content="assets/img/crew-walk.webp">
 <link rel="icon" href="assets/img/logo.png">
+<script>
+  /* set the theme before the page paints, so there's no flash */
+  (function () { try { var t = localStorage.getItem("chulbuli-theme");
+    if (t !== "dark" && t !== "light") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t); } catch (e) {} })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/hero-film-poster.jpg">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/home.css">
 </head>
@@ -32,16 +39,24 @@
         <ellipse cx="20" cy="8.5" rx="3.6" ry="7" transform="rotate(270 20 20)"/>
         <ellipse cx="20" cy="8.5" rx="3.6" ry="7" transform="rotate(315 20 20)"/>
       </g>
-      <circle cx="20" cy="20" r="5" fill="var(--buti-eye, #F5F0E8)"/>
+      <circle cx="20" cy="20" r="5" fill="var(--buti-eye, var(--paper))"/>
       <circle cx="20" cy="20" r="2.2" fill="currentColor"/>
+    </symbol>
+    <symbol id="bandhani" viewBox="0 0 40 40">
+      <g fill="currentColor">
+        <circle cx="20" cy="20" r="3.2"/>
+        <circle cx="20" cy="9" r="2.6"/><circle cx="20" cy="31" r="2.6"/><circle cx="9" cy="20" r="2.6"/><circle cx="31" cy="20" r="2.6"/>
+        <circle cx="12.2" cy="12.2" r="2.1"/><circle cx="27.8" cy="12.2" r="2.1"/><circle cx="12.2" cy="27.8" r="2.1"/><circle cx="27.8" cy="27.8" r="2.1"/>
+      </g>
     </symbol>
     <symbol id="arch-line" viewBox="0 0 100 140" preserveAspectRatio="none" overflow="visible">
       <path d="M0 140 L0 62 L6 62 A11.46 11.46 0 0 1 9.17 43.16 A11.46 11.46 0 0 1 18.32 26.39 A11.46 11.46 0 0 1 32.44 13.53 A11.46 11.46 0 0 1 50.00 6.00 A11.46 11.46 0 0 1 67.56 13.53 A11.46 11.46 0 0 1 81.68 26.39 A11.46 11.46 0 0 1 90.83 43.16 A11.46 11.46 0 0 1 94.00 62.00 L100 62 L100 140" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/>
     </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </defs>
 </svg>
 
-<header class="masthead">
+<header class="masthead is-clear is-film">
   <div class="wrap masthead__inner">
     <nav class="nav" aria-label="Main">
       <a href="collection.html">Collection</a>
@@ -65,19 +80,20 @@
 
 <main id="main" class="home">
 
-  <!-- 1. Hero: full-bleed film that narrows into a haveli arch on scroll -->
+  <!-- 1. Hero: the film plays full screen, then closes into a haveli arch as you scroll -->
   <section class="h-hero" data-hero aria-label="Chulbuli">
     <div class="h-stage">
       <div class="h-window" data-window>
         <div class="h-slide is-active" data-slide>
-          <video class="h-media" autoplay muted loop playsinline preload="auto" poster="assets/img/hero-video-poster.jpg">
-            <source src="assets/hero-video.mp4" type="video/mp4">
+          <video class="h-media" autoplay muted loop playsinline preload="auto" poster="assets/img/hero-film-poster.jpg">
+            <source src="assets/hero-film-sm.mp4" type="video/mp4" media="(max-width: 760px)">
+            <source src="assets/hero-film.mp4" type="video/mp4">
           </video>
         </div>
         <div class="h-slide" data-slide>
           <picture>
             <source media="(max-width: 720px)" srcset="assets/img/hero-main-tall-sm.webp 640w, assets/img/hero-main-tall.webp 1010w">
-            <img class="h-media" src="assets/img/hero-main.webp" srcset="assets/img/hero-main-sm.webp 800w, assets/img/hero-main.webp 1600w" alt="A woman in a beige Chulbuli anarkali, block-printed with red roses, standing at a sandstone pillar in Jaipur">
+            <img class="h-media" src="assets/img/hero-main.webp" srcset="assets/img/hero-main-sm.webp 800w, assets/img/hero-main.webp 1600w" alt="A woman in a beige Chulbuli anarkali, block-printed with red roses, standing at a sandstone pillar in Jaipur" loading="lazy">
           </picture>
         </div>
         <div class="h-shade" data-shade></div>
@@ -90,7 +106,7 @@
           <span class="ln"><span style="--i:0">Rooted in</span></span>
           <span class="ln"><span style="--i:1">Jaipur.</span></span>
         </h1>
-        <p class="h-lede">Short kurtis, kurta sets and anarkalis from the block printers and karigars of Jaipur. The whole rack, not just what fits on Instagram.</p>
+        <p class="h-lede">Short kurtis, co-ords, kurta sets and anarkalis from the block printers and karigars of Jaipur.</p>
         <div class="h-actions">
           <a class="h-btn mag" href="collection.html">See the collection</a>
           <div class="h-dots" role="tablist" aria-label="Hero slides">
@@ -106,7 +122,7 @@
       </div>
       <div class="h-aside h-aside--r" data-aside>
         <p class="h-aside__big">picked by hand.</p>
-        <p class="h-aside__small"><span data-count>70</span> pieces on the rack right now. Pick yours, then order on WhatsApp.</p>
+        <p class="h-aside__small"><span data-count>80</span> pieces on the rack right now. Pick yours, then order on WhatsApp.</p>
       </div>
       <p class="h-caption" data-caption>Printed by hand,<br>picked by hand.</p>
 
@@ -115,77 +131,99 @@
   </section>
 
   <!-- 2. Print strip -->
-  <div class="mq" data-marquee aria-hidden="true">
+  <div class="mq" aria-hidden="true">
     <div class="mq-track" data-marquee-track>
       <span>Hand block printed</span><svg class="mq-buti"><use href="#buti"/></svg>
-      <span>Real bandhani</span><svg class="mq-buti"><use href="#buti"/></svg>
+      <span>Real bandhani</span><svg class="mq-buti"><use href="#bandhani"/></svg>
       <span>Cotton that breathes</span><svg class="mq-buti"><use href="#buti"/></svg>
-      <span>Jaipur karigars</span><svg class="mq-buti"><use href="#buti"/></svg>
+      <span>Jaipur karigars</span><svg class="mq-buti"><use href="#bandhani"/></svg>
       <span>Hand block printed</span><svg class="mq-buti"><use href="#buti"/></svg>
-      <span>Real bandhani</span><svg class="mq-buti"><use href="#buti"/></svg>
+      <span>Real bandhani</span><svg class="mq-buti"><use href="#bandhani"/></svg>
       <span>Cotton that breathes</span><svg class="mq-buti"><use href="#buti"/></svg>
-      <span>Jaipur karigars</span><svg class="mq-buti"><use href="#buti"/></svg>
+      <span>Jaipur karigars</span><svg class="mq-buti"><use href="#bandhani"/></svg>
     </div>
   </div>
 
-  <!-- 3. New stock on a swinging rail -->
-  <section class="rk" data-rack aria-labelledby="rk-title">
-    <div class="rk-sticky">
-      <div class="rk-head wrap">
-        <div>
-          <h2 class="rk-title" id="rk-title">New on the rack</h2>
-          <p class="rk-sub">Just in from Jaipur. Keep scrolling to walk along the rail.</p>
-        </div>
-        <a class="rk-all" href="collection.html">See all <span data-count>70</span> pieces</a>
+  <!-- 3. New arrivals -->
+  <section class="na" data-na aria-labelledby="na-title">
+    <div class="wrap na-head">
+      <div class="sec-intro">
+        <h2 class="sec-title" id="na-title">New on the rack</h2>
+        <p class="sec-sub">Just in from Jaipur, newest first.</p>
       </div>
-      <div class="rk-viewport" data-rack-viewport>
-        <ul class="rk-track" data-rack-track></ul>
+      <div class="na-ctrl">
+        <button class="circ" data-na-prev aria-label="Previous pieces"><svg style="transform:scaleX(-1)"><use href="#arrow"/></svg></button>
+        <button class="circ" data-na-next aria-label="Next pieces"><svg><use href="#arrow"/></svg></button>
+        <a class="txt-link" href="collection.html">See all <span data-count>80</span></a>
       </div>
     </div>
+    <div class="na-rail" data-na-rail></div>
+    <div class="wrap"><div class="na-bar" aria-hidden="true"><i data-na-bar></i></div></div>
   </section>
 
-  <!-- 4. Shop by category -->
-  <section class="cat wrap" aria-labelledby="cat-title">
+  <!-- 4. Shop by category: living photo tiles -->
+  <section class="ct wrap" aria-labelledby="ct-title">
     <div class="sec-intro">
-      <h2 class="sec-title" id="cat-title">Shop by what you need</h2>
+      <h2 class="sec-title" id="ct-title">Shop by what you need</h2>
       <p class="sec-sub">From a Tuesday kurti to a wedding anarkali.</p>
     </div>
-    <ul class="cat-list" data-cats></ul>
+    <ul class="ct-grid" data-cats></ul>
   </section>
-  <div class="cat-float" data-cat-float aria-hidden="true"></div>
 
-  <!-- 5. Crew -->
-  <section class="crew" data-crew aria-labelledby="crew-title">
-    <div class="crew-media">
-      <picture>
-        <source media="(max-width: 720px)" srcset="assets/img/hero-crew-sm.webp 760w, assets/img/hero-crew.webp 1400w">
-        <img src="assets/img/hero-crew.webp" srcset="assets/img/hero-crew-sm.webp 760w, assets/img/hero-crew.webp 1400w" alt="Four women in different Chulbuli pieces — black jacket set, red bandhani, beige floral anarkali, magenta co-ord — standing together in a Jaipur haveli" loading="lazy" data-crew-img>
-      </picture>
+  <!-- 5. Shop the look -->
+  <section class="lk" data-looks aria-labelledby="lk-title">
+    <div class="wrap lk-head">
+      <div class="sec-intro">
+        <h2 class="sec-title" id="lk-title">Wear it your way</h2>
+        <p class="sec-sub">Same rack, five mornings. Tap a dot to shop the outfit.</p>
+      </div>
+      <div class="lk-tabs" role="tablist" aria-label="Looks" data-look-tabs></div>
     </div>
-    <div class="crew-body wrap">
-      <p class="crew-kicker">Same rack, four mornings</p>
-      <h2 class="crew-title" id="crew-title">Wear it your way</h2>
-      <p class="crew-text">One shade for the office, one for a wedding, one for a Tuesday that needs a little more colour. Pick yours.</p>
+    <div class="lk-frame" data-look-frame>
+      <div class="hs-pop" data-hs-pop hidden></div>
     </div>
+    <ul class="lk-strip wrap" data-look-strip></ul>
   </section>
 
   <!-- 6. Lookbook -->
-  <section class="look" data-look aria-labelledby="look-title">
+  <section class="lb" data-lookbook aria-labelledby="lb-title">
     <div class="wrap">
       <div class="sec-intro">
-        <h2 class="sec-title" id="look-title">The lookbook</h2>
-        <p class="sec-sub">Every piece, worn and moving. Tap a photo to see it up close.</p>
+        <h2 class="sec-title" id="lb-title">The lookbook</h2>
+        <p class="sec-sub">Close up on the print, the stitch and the drape.</p>
       </div>
-      <div class="look-cols" data-look-cols></div>
+      <div class="lb-cols" data-lb-cols></div>
     </div>
   </section>
 
-  <!-- 7. Story -->
-  <section class="story wrap" aria-labelledby="story-title">
-    <h2 class="sr-only" id="story-title">Why we started</h2>
-    <svg class="story-buti" data-story-buti aria-hidden="true"><use href="#buti"/></svg>
-    <p class="story-text" data-ink>Chulbuli means lively. A little mischievous, never quite still. We pick every piece by hand from the block printers and karigars of Jaipur, then tell you the truth about the fabric.</p>
-    <a class="h-btn h-btn--ink mag" href="about.html">Read our story</a>
+  <!-- 7. Our story -->
+  <section class="st" data-story aria-labelledby="st-title">
+    <div class="st-stamps" data-stamps aria-hidden="true"></div>
+    <div class="wrap st-grid">
+      <figure class="st-visual" data-st-visual>
+        <div class="st-archwrap">
+          <div class="st-arch">
+            <video autoplay muted loop playsinline preload="metadata" poster="assets/img/hero-video-poster.jpg" aria-label="A woman in a maroon Chulbuli dress walking through a Jaipur courtyard">
+              <source src="assets/hero-video.mp4" type="video/mp4">
+            </video>
+          </div>
+          <svg class="st-arch-line" aria-hidden="true"><use href="#arch-line"/></svg>
+        </div>
+        <div class="st-mini" data-st-mini><img src="assets/img/crew-courtyard-sm.webp" alt="Five women in Chulbuli kurtas and co-ords in a haveli courtyard" loading="lazy"></div>
+        <div class="st-badge" data-st-badge aria-hidden="true">
+          <svg class="st-badge-ring" viewBox="0 0 200 200">
+            <defs><path id="st-circle" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs>
+            <text><textPath href="#st-circle" textLength="455">picked by hand, printed by hand, worn with mischief, &#160;</textPath></text>
+          </svg>
+          <svg class="st-badge-buti"><use href="#buti"/></svg>
+        </div>
+      </figure>
+      <div class="st-copy">
+        <h2 class="st-kicker" id="st-title">Our story</h2>
+        <p class="st-text" data-ink>Chulbuli means lively. A little mischievous, never quite still. We pick every piece by hand from the block printers and karigars of Jaipur, then tell you the truth about the fabric.</p>
+        <a class="h-btn h-btn--ink mag" href="about.html">Read our story</a>
+      </div>
+    </div>
   </section>
 
   <!-- 8. Ordering -->
@@ -211,7 +249,7 @@
     </div>
   </section>
 
-  <!-- Kept empty so the shared app.js finds the hooks it expects. Safe to remove once app.js is checked. -->
+  <!-- Kept empty so the shared app.js finds the hooks it expects. -->
   <div hidden aria-hidden="true"><div data-featured></div><div data-rail></div></div>
 
 </main>
@@ -229,6 +267,7 @@
         <h3>Shop</h3>
         <ul>
           <li><a href="collection.html?category=short-kurti">Short kurtis</a></li>
+          <li><a href="collection.html?category=co-ord">Co-ord sets</a></li>
           <li><a href="collection.html?category=kurta-set">Kurta sets</a></li>
           <li><a href="collection.html?category=anarkali">Anarkalis</a></li>
           <li><a href="collection.html">Everything</a></li>
@@ -260,6 +299,7 @@
   <div class="drawer__foot"></div>
 </aside>
 
+<script src="assets/js/theme.js"></script>
 <script src="assets/js/products.js"></script>
 <script src="assets/js/app.js"></script>
 <script src="assets/js/home.js"></script>

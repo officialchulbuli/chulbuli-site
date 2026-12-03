@@ -13,11 +13,132 @@
    sizes     array. Remove a size to stop offering it.
    soldOut   true or false. Sold-out pieces stay visible on the site.
    images    filenames in assets/img/, without .webp. ALL LOWERCASE.
-             First is the card image, second shows on hover.
+             First is the card image, second shows on hover. Up to 4.
+             New products go at the TOP of this list so they show first.
    note      one line on the product page.
    ========================================================================== */
 
 const PRODUCTS = [
+  {
+    id: "kaali-jaal-shirt",
+    name: "Kaali Jaal Shirt",
+    price: 1199,
+    category: "short-kurti",
+    occasion: "work",
+    colour: "black",
+    sizes: ["M", "L", "XL", "XXL", "XXXL"],
+    soldOut: false,
+    images: ["kaali-jaal-shirt-1", "kaali-jaal-shirt-2", "kaali-jaal-shirt-3", "kaali-jaal-shirt-4"],
+    note: "Eyelet flowers cut through black cotton, with a proper collar and a curved hem.",
+  },
+  {
+    id: "champa-satin-co-ord",
+    name: "Champa Satin Co-ord",
+    price: 2499,
+    category: "co-ord",
+    occasion: "festive",
+    colour: "ivory",
+    sizes: ["M", "L", "XL", "XXL", "XXXL"],
+    soldOut: false,
+    images: ["champa-satin-co-ord-1", "champa-satin-co-ord-2", "champa-satin-co-ord-3", "champa-satin-co-ord-4"],
+    note: "A satin shirt with tasselled buttons and embroidered cuffs, over block-printed poppy palazzos.",
+  },
+  {
+    id: "sindoori-ajrakh-shirt",
+    name: "Sindoori Ajrakh Shirt",
+    price: 1299,
+    category: "short-kurti",
+    occasion: "everyday",
+    colour: "rust",
+    sizes: ["M", "L", "XL", "XXL", "XXXL"],
+    soldOut: false,
+    images: ["sindoori-ajrakh-shirt-1", "sindoori-ajrakh-shirt-2", "sindoori-ajrakh-shirt-3", "sindoori-ajrakh-shirt-4"],
+    note: "Madder-red and indigo ajrakh medallions on a relaxed collared shirt.",
+  },
+  {
+    id: "moti-kadhai-co-ord",
+    name: "Moti Kadhai Co-ord",
+    price: 1999,
+    category: "co-ord",
+    occasion: "work",
+    colour: "ivory",
+    sizes: ["M", "L", "XL", "XXL", "XXXL"],
+    soldOut: false,
+    images: ["moti-kadhai-co-ord-1", "moti-kadhai-co-ord-2", "moti-kadhai-co-ord-3", "moti-kadhai-co-ord-4"],
+    note: "Tonal cord embroidery on ivory cotton, coconut buttons, and pants with an embroidered hem.",
+  },
+  {
+    id: "kaali-bel-kurti",
+    name: "Kaali Bel Kurti",
+    price: 1099,
+    category: "short-kurti",
+    occasion: "everyday",
+    colour: "black",
+    sizes: ["M", "L", "XL", "XXL", "XXXL"],
+    soldOut: false,
+    images: ["kaali-bel-kurti-1", "kaali-bel-kurti-2", "kaali-bel-kurti-3", "kaali-bel-kurti-4"],
+    note: "Bold white cord vines down the front of black cotton, with gathered sleeves.",
+  },
+  {
+    id: "mehndi-pintuck-co-ord",
+    name: "Mehndi Pintuck Co-ord",
+    price: 1899,
+    category: "co-ord",
+    occasion: "work",
+    colour: "olive",
+    sizes: ["M", "L", "XL", "XXL", "XXXL"],
+    soldOut: false,
+    images: ["mehndi-pintuck-co-ord-1", "mehndi-pintuck-co-ord-2", "mehndi-pintuck-co-ord-3", "mehndi-pintuck-co-ord-4"],
+    note: "A pintucked bib edged in lace, embroidered elbows, and straight pants in the same olive.",
+  },
+  {
+    id: "gulkhaira-kurta",
+    name: "Gulkhaira Kurta",
+    price: 1599,
+    category: "kurta",
+    occasion: "everyday",
+    colour: "red",
+    sizes: ["M", "L", "XL", "XXL", "XXXL"],
+    soldOut: false,
+    images: ["gulkhaira-kurta-1", "gulkhaira-kurta-2", "gulkhaira-kurta-3", "gulkhaira-kurta-4"],
+    note: "Painted hollyhocks on red cotton, a pintucked placket, and matching pants.",
+  },
+  {
+    id: "hari-titli-kurti",
+    name: "Hari Titli Kurti",
+    price: 1199,
+    category: "short-kurti",
+    occasion: "everyday",
+    colour: "olive",
+    sizes: ["M", "L", "XL", "XXL", "XXXL"],
+    soldOut: false,
+    images: ["hari-titli-kurti-1", "hari-titli-kurti-2", "hari-titli-kurti-3", "hari-titli-kurti-4"],
+    note: "One big cord-embroidered butterfly across the chest of olive cotton.",
+  },
+  {
+    id: "dhanak-print-kurti",
+    name: "Dhanak Print Kurti",
+    price: 999,
+    category: "short-kurti",
+    occasion: "work",
+    colour: "pink",
+    sizes: ["M", "L", "XL", "XXL", "XXXL"],
+    soldOut: false,
+    images: ["dhanak-print-kurti-1", "dhanak-print-kurti-2", "dhanak-print-kurti-3", "dhanak-print-kurti-4"],
+    note: "Painterly blocks of dusty rose, sage and slate, with a contrast placket.",
+  },
+  {
+    id: "chai-satin-co-ord",
+    name: "Chai Satin Co-ord",
+    price: 2799,
+    category: "co-ord",
+    occasion: "festive",
+    colour: "ivory",
+    sizes: ["M", "L", "XL", "XXL", "XXXL"],
+    soldOut: false,
+    images: ["chai-satin-co-ord-1", "chai-satin-co-ord-2", "chai-satin-co-ord-3", "chai-satin-co-ord-4"],
+    note: "Taupe satin, sleeveless, with appliqued velvet blooms and wide pants that move.",
+  },
   {
     id: "haldi-patchwork-set",
     name: "Haldi Patchwork Set",
@@ -27,7 +148,7 @@ const PRODUCTS = [
     colour: "mustard",
     sizes: ["M", "L", "XL", "XXL", "XXXL"],
     soldOut: false,
-    images: ["haldi-patchwork-set-1", "haldi-patchwork-set-2", "haldi-patchwork-set-3"],
+    images: ["haldi-patchwork-set-1", "haldi-patchwork-set-3", "haldi-patchwork-set-4", "haldi-patchwork-set-2"],
     note: "Satin shirt over a patchwork sharara pieced from ikat, stripe and dot cottons.",
   },
   {
@@ -39,7 +160,7 @@ const PRODUCTS = [
     colour: "indigo",
     sizes: ["M", "L", "XL", "XXL", "XXXL"],
     soldOut: false,
-    images: ["neel-paan-booti-set-1", "neel-paan-booti-set-2", "neel-paan-booti-set-3"],
+    images: ["neel-paan-booti-set-1", "neel-paan-booti-set-3", "neel-paan-booti-set-4", "neel-paan-booti-set-2"],
     note: "Paisley-leaf block print on indigo, a mandarin collar and straight pants.",
   },
   {
@@ -51,7 +172,7 @@ const PRODUCTS = [
     colour: "rust",
     sizes: ["M", "L", "XL", "XXL", "XXXL"],
     soldOut: false,
-    images: ["geru-paisley-set-1", "geru-paisley-set-2", "geru-paisley-set-3"],
+    images: ["geru-paisley-set-1", "geru-paisley-set-3", "geru-paisley-set-4", "geru-paisley-set-2"],
     note: "Dense paisley and floral print in rust and ink, a camp collar shirt with matching pants.",
   },
   {
@@ -63,7 +184,7 @@ const PRODUCTS = [
     colour: "black",
     sizes: ["M", "L", "XL", "XXL", "XXXL"],
     soldOut: false,
-    images: ["kaali-jhalar-set-1", "kaali-jhalar-set-2", "kaali-jhalar-set-3"],
+    images: ["kaali-jhalar-set-1", "kaali-jhalar-set-3", "kaali-jhalar-set-4", "kaali-jhalar-set-2"],
     note: "Block print on black with a tasselled tie-neck, cowrie-shell drops and a matching dupatta.",
   },
   {
@@ -75,7 +196,7 @@ const PRODUCTS = [
     colour: "red",
     sizes: ["M", "L", "XL", "XXL", "XXXL"],
     soldOut: false,
-    images: ["tanmatra-ikat-kurta-1", "tanmatra-ikat-kurta-2", "tanmatra-ikat-kurta-3"],
+    images: ["tanmatra-ikat-kurta-1", "tanmatra-ikat-kurta-3", "tanmatra-ikat-kurta-4", "tanmatra-ikat-kurta-2"],
     note: "Ikat-paisley print on rust, side slits and a mandarin collar. No dupatta, no fuss.",
   },
   {
@@ -87,7 +208,7 @@ const PRODUCTS = [
     colour: "ivory",
     sizes: ["M", "L", "XL", "XXL", "XXXL"],
     soldOut: false,
-    images: ["suraj-anarkali-1", "suraj-anarkali-2", "suraj-anarkali-3"],
+    images: ["suraj-anarkali-1", "suraj-anarkali-3", "suraj-anarkali-4", "suraj-anarkali-2"],
     note: "Ivory florals with a maroon printed yoke and border, full flare, with pants and dupatta.",
   },
   {
@@ -99,7 +220,7 @@ const PRODUCTS = [
     colour: "green",
     sizes: ["M", "L", "XL", "XXL", "XXXL"],
     soldOut: false,
-    images: ["van-haritha-anarkali-1", "van-haritha-anarkali-2", "van-haritha-anarkali-3"],
+    images: ["van-haritha-anarkali-1", "van-haritha-anarkali-3", "van-haritha-anarkali-4", "van-haritha-anarkali-2"],
     note: "Bottle green with a rust-and-gold printed border repeated on the hem, churidar and dupatta.",
   },
   {
@@ -111,7 +232,7 @@ const PRODUCTS = [
     colour: "indigo",
     sizes: ["M", "L", "XL", "XXL", "XXXL"],
     soldOut: false,
-    images: ["sheesha-chunri-set-1", "sheesha-chunri-set-2", "sheesha-chunri-set-3"],
+    images: ["sheesha-chunri-set-1", "sheesha-chunri-set-3", "sheesha-chunri-set-4", "sheesha-chunri-set-2"],
     note: "Indigo kurta with mirror-embroidered yoke, maroon sleeves and pants, striped dupatta.",
   },
   {
@@ -123,7 +244,7 @@ const PRODUCTS = [
     colour: "indigo",
     sizes: ["M", "L", "XL", "XXL", "XXXL"],
     soldOut: false,
-    images: ["neel-bageecha-anarkali-1", "neel-bageecha-anarkali-2", "neel-bageecha-anarkali-3"],
+    images: ["neel-bageecha-anarkali-1", "neel-bageecha-anarkali-3", "neel-bageecha-anarkali-4", "neel-bageecha-anarkali-2"],
     note: "Navy florals, a pintucked yoke, matching churidar and a floral-bordered dupatta.",
   },
   {
@@ -423,7 +544,7 @@ const PRODUCTS = [
     colour: "indigo",
     sizes: ["M", "L", "XL", "XXL", "XXXL"],
     soldOut: false,
-    images: ["neel-lehar-kurti-1", "neel-lehar-kurti-2", "neel-lehar-kurti-3"],
+    images: ["neel-lehar-kurti-1", "neel-lehar-kurti-3", "neel-lehar-kurti-4", "neel-lehar-kurti-2"],
     note: "Short enough for jeans, long enough for the office.",
   },
   {
@@ -531,7 +652,7 @@ const PRODUCTS = [
     colour: "teal",
     sizes: ["M", "L", "XL", "XXL", "XXXL"],
     soldOut: false,
-    images: ["samandar-kurta-set-1", "samandar-kurta-set-2", "samandar-kurta-set-3"],
+    images: ["samandar-kurta-set-1", "samandar-kurta-set-2", "samandar-kurta-set-4", "samandar-kurta-set-3"],
     note: "Woven trim at the neck and cuffs, tassels at the placket, matching straight pants.",
   },
   {
@@ -543,7 +664,7 @@ const PRODUCTS = [
     colour: "maroon",
     sizes: ["M", "L", "XL", "XXL", "XXXL"],
     soldOut: false,
-    images: ["marun-saadgi-kurta-1", "marun-saadgi-kurta-2", "marun-saadgi-kurta-3"],
+    images: ["marun-saadgi-kurta-1", "marun-saadgi-kurta-3", "marun-saadgi-kurta-4", "marun-saadgi-kurta-2"],
     note: "Plain slub cotton, a band collar and roll-up sleeves. The one you reach for on a Monday.",
   },
   {
@@ -555,7 +676,7 @@ const PRODUCTS = [
     colour: "mustard",
     sizes: ["M", "L", "XL", "XXL", "XXXL"],
     soldOut: false,
-    images: ["sona-lace-halter-1", "sona-lace-halter-2", "sona-lace-halter-3"],
+    images: ["sona-lace-halter-1", "sona-lace-halter-2", "sona-lace-halter-4", "sona-lace-halter-3"],
     note: "The same laced back as the Lehariya, in a mustard block print.",
   },
   {
@@ -567,7 +688,7 @@ const PRODUCTS = [
     colour: "rust",
     sizes: ["M", "L", "XL", "XXL", "XXXL"],
     soldOut: false,
-    images: ["geru-ajrakh-set-1", "geru-ajrakh-set-2", "geru-ajrakh-set-3"],
+    images: ["geru-ajrakh-set-1", "geru-ajrakh-set-2", "geru-ajrakh-set-4", "geru-ajrakh-set-3"],
     note: "Ajrakh head to toe. Kurta and pants cut from the same cloth.",
   },
   {
@@ -579,7 +700,7 @@ const PRODUCTS = [
     colour: "olive",
     sizes: ["M", "L", "XL", "XXL", "XXXL"],
     soldOut: true,
-    images: ["mehndi-sheesha-set-1", "mehndi-sheesha-set-2", "mehndi-sheesha-set-3"],
+    images: ["mehndi-sheesha-set-1", "mehndi-sheesha-set-2", "mehndi-sheesha-set-4", "mehndi-sheesha-set-3"],
     note: "A flared kurta with mirror work at the yoke, pants and a bandhani dupatta.",
   },
   {
@@ -591,7 +712,7 @@ const PRODUCTS = [
     colour: "rust",
     sizes: ["M", "L", "XL", "XXL", "XXXL"],
     soldOut: false,
-    images: ["chakri-co-ord-1", "chakri-co-ord-2", "chakri-co-ord-3"],
+    images: ["chakri-co-ord-1", "chakri-co-ord-2", "chakri-co-ord-4", "chakri-co-ord-3"],
     note: "Big hand-blocked circles, a shirt collar and straight pants in the same print.",
   },
   {
@@ -603,7 +724,7 @@ const PRODUCTS = [
     colour: "indigo",
     sizes: ["M", "L", "XL", "XXL", "XXXL"],
     soldOut: false,
-    images: ["raat-buta-anarkali-1", "raat-buta-anarkali-2", "raat-buta-anarkali-3"],
+    images: ["raat-buta-anarkali-1", "raat-buta-anarkali-2", "raat-buta-anarkali-4", "raat-buta-anarkali-3"],
     note: "Printed yoke and border, a full flare, pants and a matching dupatta.",
   },
   {
@@ -615,7 +736,7 @@ const PRODUCTS = [
     colour: "rust",
     sizes: ["M", "L", "XL", "XXL", "XXXL"],
     soldOut: false,
-    images: ["kesar-booti-kurti-1", "kesar-booti-kurti-2", "kesar-booti-kurti-3"],
+    images: ["kesar-booti-kurti-1", "kesar-booti-kurti-2", "kesar-booti-kurti-4", "kesar-booti-kurti-3"],
     note: "Small hand-block florals on rust cotton. Slit neck, three-quarter sleeves.",
   },
   {
@@ -627,7 +748,7 @@ const PRODUCTS = [
     colour: "indigo",
     sizes: ["M", "L", "XL", "XXL", "XXXL"],
     soldOut: false,
-    images: ["neel-genda-kurta-1", "neel-genda-kurta-2", "neel-genda-kurta-3"],
+    images: ["neel-genda-kurta-1", "neel-genda-kurta-2", "neel-genda-kurta-4", "neel-genda-kurta-3"],
     note: "Cream floral bootis on indigo cotton, cut straight to the knee.",
   },
   {
@@ -639,7 +760,7 @@ const PRODUCTS = [
     colour: "indigo",
     sizes: ["M", "L", "XL", "XXL", "XXXL"],
     soldOut: false,
-    images: ["aasmani-booti-set-1", "aasmani-booti-set-2", "aasmani-booti-set-3"],
+    images: ["aasmani-booti-set-1", "aasmani-booti-set-2", "aasmani-booti-set-4", "aasmani-booti-set-3"],
     note: "Blue-on-white block print, a zigzag-bordered neckline, kurta and pants to match.",
   },
   {
@@ -651,7 +772,7 @@ const PRODUCTS = [
     colour: "black",
     sizes: ["M", "L", "XL", "XXL", "XXXL"],
     soldOut: false,
-    images: ["kaali-pintuck-co-ord-1", "kaali-pintuck-co-ord-2", "kaali-pintuck-co-ord-3"],
+    images: ["kaali-pintuck-co-ord-1", "kaali-pintuck-co-ord-2", "kaali-pintuck-co-ord-4", "kaali-pintuck-co-ord-3"],
     note: "Pintucks down the placket, wooden buttons, wide black pants.",
   },
   {
@@ -663,7 +784,7 @@ const PRODUCTS = [
     colour: "plum",
     sizes: ["M", "L", "XL", "XXL", "XXXL"],
     soldOut: false,
-    images: ["jamuni-chhaap-kurta-1", "jamuni-chhaap-kurta-2", "jamuni-chhaap-kurta-3"],
+    images: ["jamuni-chhaap-kurta-1", "jamuni-chhaap-kurta-2", "jamuni-chhaap-kurta-4", "jamuni-chhaap-kurta-3"],
     note: "Plum-and-pink hand-block print with a printed yoke at the V-neck.",
   },
   {
@@ -675,7 +796,7 @@ const PRODUCTS = [
     colour: "black",
     sizes: ["M", "L", "XL", "XXL", "XXXL"],
     soldOut: false,
-    images: ["chandni-kurti-1", "chandni-kurti-2", "chandni-kurti-3"],
+    images: ["chandni-kurti-1", "chandni-kurti-2", "chandni-kurti-4", "chandni-kurti-3"],
     note: "Cream line-work florals on near-black cotton, buttoned all the way down.",
   },
   {
@@ -687,7 +808,7 @@ const PRODUCTS = [
     colour: "green",
     sizes: ["M", "L", "XL", "XXL", "XXXL"],
     soldOut: false,
-    images: ["hari-lehar-kurti-1", "hari-lehar-kurti-2", "hari-lehar-kurti-3"],
+    images: ["hari-lehar-kurti-1", "hari-lehar-kurti-2", "hari-lehar-kurti-4", "hari-lehar-kurti-3"],
     note: "Ikat zigzags down the front, a band collar and gathered cuffs.",
   },
   {
@@ -699,7 +820,7 @@ const PRODUCTS = [
     colour: "mustard",
     sizes: ["M", "L", "XL", "XXL", "XXXL"],
     soldOut: false,
-    images: ["haldi-co-ord-1", "haldi-co-ord-2", "haldi-co-ord-3"],
+    images: ["haldi-co-ord-1", "haldi-co-ord-2", "haldi-co-ord-4", "haldi-co-ord-3"],
     note: "Solid mustard slub cotton, wooden buttons, pants in the same colour.",
   },
   {
@@ -711,7 +832,7 @@ const PRODUCTS = [
     colour: "green",
     sizes: ["M", "L", "XL", "XXL", "XXXL"],
     soldOut: false,
-    images: ["hara-ajrakh-set-1", "hara-ajrakh-set-2", "hara-ajrakh-set-3"],
+    images: ["hara-ajrakh-set-1", "hara-ajrakh-set-2", "hara-ajrakh-set-4", "hara-ajrakh-set-3"],
     note: "Ajrakh in bottle green and madder red, a sequin-edged neckline and matching pants.",
   },
   {
@@ -723,7 +844,7 @@ const PRODUCTS = [
     colour: "indigo",
     sizes: ["M", "L", "XL", "XXL", "XXXL"],
     soldOut: false,
-    images: ["neel-dori-kurta-set-1", "neel-dori-kurta-set-2", "neel-dori-kurta-set-3"],
+    images: ["neel-dori-kurta-set-1", "neel-dori-kurta-set-2", "neel-dori-kurta-set-4", "neel-dori-kurta-set-3"],
     note: "Pintucks, a tasselled tie at the neck and running stitch throughout, with pants and dupatta.",
   },
   {
@@ -735,7 +856,7 @@ const PRODUCTS = [
     colour: "green",
     sizes: ["M", "L", "XL", "XXL", "XXXL"],
     soldOut: false,
-    images: ["hara-bagicha-kurti-1", "hara-bagicha-kurti-2", "hara-bagicha-kurti-3"],
+    images: ["hara-bagicha-kurti-1", "hara-bagicha-kurti-2", "hara-bagicha-kurti-4", "hara-bagicha-kurti-3"],
     note: "Jewel-toned florals on bottle green, buttoned down the front.",
   },
   {
@@ -747,7 +868,7 @@ const PRODUCTS = [
     colour: "mustard",
     sizes: ["M", "L", "XL", "XXL", "XXXL"],
     soldOut: false,
-    images: ["nimbu-kurta-set-1", "nimbu-kurta-set-2", "nimbu-kurta-set-3"],
+    images: ["nimbu-kurta-set-1", "nimbu-kurta-set-2", "nimbu-kurta-set-4", "nimbu-kurta-set-3"],
     note: "Sleeveless, with a beaded neckline, straight pants and a sheer dupatta.",
   },
   {
@@ -759,7 +880,7 @@ const PRODUCTS = [
     colour: "indigo",
     sizes: ["M", "L", "XL", "XXL", "XXXL"],
     soldOut: false,
-    images: ["aasmani-kadhai-set-1", "aasmani-kadhai-set-2", "aasmani-kadhai-set-3"],
+    images: ["aasmani-kadhai-set-1", "aasmani-kadhai-set-2", "aasmani-kadhai-set-4", "aasmani-kadhai-set-3"],
     note: "Sleeveless, with a sequin motif across the chest and pants to match.",
   },
   {
@@ -771,7 +892,7 @@ const PRODUCTS = [
     colour: "indigo",
     sizes: ["M", "L", "XL", "XXL", "XXXL"],
     soldOut: false,
-    images: ["saanjh-phool-set-1", "saanjh-phool-set-2", "saanjh-phool-set-3"],
+    images: ["saanjh-phool-set-1", "saanjh-phool-set-2", "saanjh-phool-set-4", "saanjh-phool-set-3"],
     note: "Tasselled shoulder ties, a beaded neckline and pants in the same print.",
   },
   {
@@ -783,7 +904,7 @@ const PRODUCTS = [
     colour: "pink",
     sizes: ["M", "L", "XL", "XXL", "XXXL"],
     soldOut: false,
-    images: ["gulaabi-booti-kurti-1", "gulaabi-booti-kurti-2", "gulaabi-booti-kurti-3"],
+    images: ["gulaabi-booti-kurti-1", "gulaabi-booti-kurti-2", "gulaabi-booti-kurti-4", "gulaabi-booti-kurti-3"],
     note: "Pink block print on off-white with coconut buttons. Sits easy over pants or jeans.",
   },
   {
@@ -795,7 +916,7 @@ const PRODUCTS = [
     colour: "indigo",
     sizes: ["M", "L", "XL", "XXL", "XXXL"],
     soldOut: false,
-    images: ["neel-angrakha-set-1", "neel-angrakha-set-2", "neel-angrakha-set-3"],
+    images: ["neel-angrakha-set-1", "neel-angrakha-set-2", "neel-angrakha-set-4", "neel-angrakha-set-3"],
     note: "An angrakha wrap edged in mirrors, block-printed pants and a dupatta.",
   },
   {
@@ -807,7 +928,7 @@ const PRODUCTS = [
     colour: "indigo",
     sizes: ["M", "L", "XL", "XXL", "XXXL"],
     soldOut: false,
-    images: ["neel-pintuck-kurta-1", "neel-pintuck-kurta-2", "neel-pintuck-kurta-3"],
+    images: ["neel-pintuck-kurta-1", "neel-pintuck-kurta-2", "neel-pintuck-kurta-4", "neel-pintuck-kurta-3"],
     note: "Pintucks from yoke to hem, a notched neck and full sleeves.",
   },
   {
@@ -819,7 +940,7 @@ const PRODUCTS = [
     colour: "pink",
     sizes: ["M", "L", "XL", "XXL", "XXXL"],
     soldOut: false,
-    images: ["rani-booti-kurti-1", "rani-booti-kurti-2", "rani-booti-kurti-3"],
+    images: ["rani-booti-kurti-1", "rani-booti-kurti-2", "rani-booti-kurti-4", "rani-booti-kurti-3"],
     note: "Rani pink with small multicolour bootis, a slit neck and a button placket.",
   },
   {
@@ -831,7 +952,7 @@ const PRODUCTS = [
     colour: "olive",
     sizes: ["M", "L", "XL", "XXL", "XXXL"],
     soldOut: false,
-    images: ["mehndi-bandhej-co-ord-1", "mehndi-bandhej-co-ord-2", "mehndi-bandhej-co-ord-3"],
+    images: ["mehndi-bandhej-co-ord-1", "mehndi-bandhej-co-ord-2", "mehndi-bandhej-co-ord-4", "mehndi-bandhej-co-ord-3"],
     note: "Bandhani dots on olive, a proper shirt collar and matching pants.",
   },
   {
@@ -843,7 +964,7 @@ const PRODUCTS = [
     colour: "rust",
     sizes: ["M", "L", "XL", "XXL", "XXXL"],
     soldOut: true,
-    images: ["mitti-applique-set-1", "mitti-applique-set-2", "mitti-applique-set-3"],
+    images: ["mitti-applique-set-1", "mitti-applique-set-2", "mitti-applique-set-3", "mitti-applique-set-4"],
     note: "Indigo circle-and-triangle applique on rust, with pants and an indigo dupatta.",
   },
   {
@@ -855,7 +976,7 @@ const PRODUCTS = [
     colour: "teal",
     sizes: ["M", "L", "XL", "XXL", "XXXL"],
     soldOut: false,
-    images: ["samudri-phool-cami-1", "samudri-phool-cami-2", "samudri-phool-cami-3"],
+    images: ["samudri-phool-cami-1", "samudri-phool-cami-2", "samudri-phool-cami-4", "samudri-phool-cami-3"],
     note: "Sage cotton with tiny florals, thin straps. Worn easy over jeans.",
   },
 ];
@@ -881,3 +1002,13 @@ const CATEGORIES = [
   { id: "co-ord", label: "Co-ord sets" },
   { id: "dress", label: "Dresses" },
 ];
+
+/* --------------------------------------------------------------------------
+   Site extras: light/dark theme switch on every page. Leave this as it is.
+   -------------------------------------------------------------------------- */
+(function () {
+  if (window.__chulbuliTheme) return;
+  var s = document.createElement("script");
+  s.src = "assets/js/theme.js";
+  document.head.appendChild(s);
+})();
