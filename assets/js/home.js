@@ -134,11 +134,7 @@
     var dark = H ? (reduce ? sy < vh * .7 : H.p < 0.3) : false;
     if (dark !== hd.dark) { hd.dark = dark; head.classList.toggle("is-film", dark); }
 
-    var dy = sy - hd.lastY; hd.lastY = sy;
-    if (inHero) hd.hidden = false;
-    else if (dy > 6 && sy > heroEnd + 120) hd.hidden = true;
-    else if (dy < -6) hd.hidden = false;
-    if (doc.body.getAttribute("data-menu") === "open") hd.hidden = false;
+    hd.hidden = false;   // header stays put while scrolling
 
     var mode = inHero ? "clear" : (hd.hidden ? "hidden" : "glass");
     if (mode !== hd.mode) {
@@ -274,16 +270,32 @@
 
   var LOOKS = [
     { img: "crew-walk", name: "Courtyard walk", alt: "Five women walking through a haveli courtyard in Chulbuli kurtas, co-ords and an anarkali",
-      dots: [["tanmatra-ikat-kurta", 22.9, 50], ["haldi-patchwork-set", 35.1, 45], ["suraj-anarkali", 50.5, 58], ["neel-paan-booti-set", 78, 50]] },
+      dots: [["tanmatra-ikat-kurta", 22.9, 50], ["haldi-patchwork-set", 35.1, 45], ["suraj-anarkali", 50.5, 58], ["ask:Pink kurta set with organza dupatta", 65.2, 52], ["neel-paan-booti-set", 78, 50]] },
     { img: "crew-veranda", name: "Veranda", alt: "Five women on a carved haveli veranda in Chulbuli pieces",
-      dots: [["suraj-anarkali", 24, 55], ["haldi-patchwork-set", 36, 61], ["neel-bageecha-anarkali", 50, 59], ["kaali-jhalar-set", 80.7, 48]] },
+      dots: [["suraj-anarkali", 24, 55], ["haldi-patchwork-set", 36, 61], ["neel-bageecha-anarkali", 50, 59], ["ask:Orange kurta set with pink dupatta", 62.6, 59.6], ["kaali-jhalar-set", 80.7, 48]] },
     { img: "crew-swing", name: "On the swing", alt: "Five women around a wooden swing in a haveli courtyard wearing Chulbuli pieces",
-      dots: [["geru-paisley-set", 20, 55], ["kaali-jhalar-set", 44, 62], ["van-haritha-anarkali", 75.7, 52]] }
+      dots: [["geru-paisley-set", 20, 55], ["ask:Pink embroidered co-ord", 33.2, 52], ["kaali-jhalar-set", 44, 62], ["ask:Rust kurta set with dupatta", 62.6, 52], ["van-haritha-anarkali", 75.7, 52]] }
   ];
   var looksEl = $("[data-looks]");
   if (looksEl) {
     var lkFrame = $("[data-look-frame]"), tabs = $("[data-look-tabs]"), strip = $("[data-look-strip]"), pop = $("[data-hs-pop]");
-    LOOKS.forEach(function (L) { L.dots = L.dots.filter(function (d) { return BY[d[0]]; }); });
+    var WA = (typeof WHATSAPP !== "undefined" ? WHATSAPP : "919256220997");
+    var ASK = {};
+    var item = function (id) {
+      if (BY[id]) return BY[id];
+      if (id.indexOf("ask:") !== 0) return null;
+      var name = id.slice(4);
+      return ASK[id] || (ASK[id] = { id: id, name: name, ask: true,
+        href: "https://wa.me/" + WA + "?text=" + encodeURIComponent("Hi Chulbuli, I saw the " + name.toLowerCase() + " in your group photo on the website. Is it available?") });
+    };
+    var hrefOf = function (p) { return p.ask ? p.href : link(p); };
+    var priceOf = function (p) { return p.ask ? "Ask us on WhatsApp" : money(p.price) + (p.soldOut ? " · Out of stock" : ""); };
+    var thumbOf = function (p, L, d) {
+      return p.ask
+        ? '<span class="hs-crop" style="background-image:url(' + src(L.img, true) + ');background-position:' + d[1] + '% ' + Math.max(0, d[2] - 18) + '%"></span>'
+        : '<img src="' + src(p.images[0], true) + '" alt="" loading="lazy">';
+    };
+    LOOKS.forEach(function (L) { L.dots = L.dots.filter(function (d) { return item(d[0]); }); });
     var looks = LOOKS.filter(function (L) { return L.dots.length; });
 
     looks.forEach(function (L, li) {
@@ -291,8 +303,8 @@
       layer.className = "lk-layer"; layer.setAttribute("data-layer", li);
       layer.innerHTML = '<div class="lk-move"><img src="' + src(L.img, true) + '" srcset="' + src(L.img, true) + ' 1000w, ' + src(L.img) + ' 2000w" sizes="100vw" alt="' + esc(L.alt) + '" loading="lazy" decoding="async">' +
         L.dots.map(function (d, i) {
-          var p = BY[d[0]];
-          return '<button class="hs" type="button" style="--x:' + d[1] + '%;--y:' + d[2] + '%;--i:' + i + '" data-hs="' + p.id + '" aria-expanded="false" aria-label="' + esc(p.name) + ', ' + money(p.price) + '"><span class="hs-dot"></span></button>';
+          var p = item(d[0]);
+          return '<button class="hs' + (p.ask ? ' hs--ask' : '') + '" type="button" style="--x:' + d[1] + '%;--y:' + d[2] + '%;--i:' + i + '" data-hs="' + esc(p.id) + '" data-look="' + li + '" aria-expanded="false" aria-label="' + esc(p.name) + ', ' + esc(priceOf(p)) + '"><span class="hs-dot"></span></button>';
         }).join("") + '</div>';
       lkFrame.insertBefore(layer, pop);
     });
@@ -307,21 +319,22 @@
       $$(".lk-layer", lkFrame).forEach(function (l, i) { l.classList.toggle("is-on", i === li); });
       $$(".lk-tab", tabs).forEach(function (t, i) { t.setAttribute("aria-selected", i === li ? "true" : "false"); });
       strip.innerHTML = looks[li].dots.map(function (d) {
-        var p = BY[d[0]];
-        return '<li class="lk-item"><a href="' + link(p) + '" data-strip="' + p.id + '"><img src="' + src(p.images[0], true) + '" alt="" loading="lazy"><span><b>' + esc(p.name) + '</b><span>' + money(p.price) + (p.soldOut ? ' · Out of stock' : '') + '</span></span></a></li>';
+        var p = item(d[0]);
+        return '<li class="lk-item"><a href="' + hrefOf(p) + '"' + (p.ask ? ' target="_blank" rel="noopener"' : '') + ' data-strip="' + esc(p.id) + '">' + thumbOf(p, looks[li], d) + '<span><b>' + esc(p.name) + '</b><span>' + esc(priceOf(p)) + '</span></span></a></li>';
       }).join("");
     };
     var hot = function (id, on) {
-      $$('[data-hs="' + id + '"]', lkFrame).forEach(function (b) { b.classList.toggle("is-hot", on); });
-      $$('[data-strip="' + id + '"]', strip).forEach(function (a) { a.classList.toggle("is-hot", on); });
+      $$('[data-hs="' + esc(id) + '"]', lkFrame).forEach(function (b) { b.classList.toggle("is-hot", on); });
+      $$('[data-strip="' + esc(id) + '"]', strip).forEach(function (a) { a.classList.toggle("is-hot", on); });
     };
     var openPop = function (btn) {
       clearTimeout(closeT);
-      var id = btn.getAttribute("data-hs"), p = BY[id]; if (!p) return;
+      var id = btn.getAttribute("data-hs"), p = item(id); if (!p) return;
+      var L = looks[+btn.getAttribute("data-look")], d = L.dots.filter(function (x) { return x[0] === id; })[0];
       $$(".hs[aria-expanded='true']", lkFrame).forEach(function (b) { b.setAttribute("aria-expanded", "false"); });
       btn.setAttribute("aria-expanded", "true");
       openId = id;
-      pop.innerHTML = '<a href="' + link(p) + '" style="display:contents"><img src="' + src(p.images[0], true) + '" alt=""><span><b>' + esc(p.name) + '</b><span>' + money(p.price) + (p.soldOut ? ' · Out of stock' : '') + '</span><em>View piece</em></span></a>';
+      pop.innerHTML = '<a href="' + hrefOf(p) + '"' + (p.ask ? ' target="_blank" rel="noopener"' : '') + ' style="display:contents">' + thumbOf(p, L, d) + '<span><b>' + esc(p.name) + '</b><span>' + esc(priceOf(p)) + '</span><em>' + (p.ask ? 'Ask on WhatsApp' : 'View piece') + '</em></span></a>';
       pop.hidden = false;
       var fr = lkFrame.getBoundingClientRect(), br = btn.getBoundingClientRect();
       var cx = br.left + br.width / 2 - fr.left, cy = br.top + br.height / 2 - fr.top;
@@ -430,6 +443,102 @@
     if (badge) badge.style.setProperty("--spin", (sy * .12).toFixed(1) + "deg");
     if (mini) mini.style.setProperty("--my", ((.5 - rel) * 70).toFixed(1) + "px");
     if (stVid) stVid.style.setProperty("--sz", (1.14 - clamp(rel, 0, 1) * .12).toFixed(4));
+  }
+
+
+  /* ------------------------------------------------------------- instagram */
+  /* Three ways to fill this, set in products.js:
+     1. INSTAGRAM_FEED: a Behold.so JSON feed URL (updates on its own)
+     2. INSTAGRAM_REELS: a list of reel links you paste in
+     3. neither: tiles from your own photos that open your Instagram profile */
+
+  var igEl = $("[data-ig]"), igRail = $("[data-ig-rail]");
+  var IG_URL = (typeof INSTAGRAM !== "undefined" && INSTAGRAM) || "https://www.instagram.com/chulbuli.official_/";
+  var IG_FEED = (typeof INSTAGRAM_FEED !== "undefined" && INSTAGRAM_FEED) || "";
+  var IG_REELS = (typeof INSTAGRAM_REELS !== "undefined" && Array.isArray(INSTAGRAM_REELS)) ? INSTAGRAM_REELS : [];
+  var PLAY = '<span class="ig-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>';
+  var REEL = '<span class="ig-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8.5h18M8.5 3l3 5.5M14 3l3 5.5"/><path d="M10 12v5l4.3-2.5z" fill="#fff" stroke="none"/></svg>Reel</span>';
+  var igFallbackCover = function (i) {
+    var ps = P.filter(function (p) { return p.images.length >= 2; });
+    var p = ps[(i * 5) % ps.length]; return p ? src(p.images[1], true) : "";
+  };
+  var igTile = function (t, i) {
+    return '<button class="ig-tile" type="button" data-ig-i="' + i + '" aria-label="' + esc(t.label || "Watch on Instagram") + '">' +
+      '<img src="' + esc(t.cover) + '" alt="" loading="lazy" decoding="async">' +
+      (t.video ? '<video muted loop playsinline preload="none" src="' + esc(t.video) + '"></video>' : '') +
+      (t.reel ? REEL : '') + PLAY +
+      (t.caption ? '<span class="ig-cap">' + esc(t.caption) + '</span>' : '') +
+    '</button>';
+  };
+  var igTiles = [];
+  var renderIg = function (tiles) {
+    igTiles = tiles;
+    igRail.innerHTML = tiles.map(igTile).join("");
+    if (fine && !reduce) $$(".ig-tile", igRail).forEach(function (el) {
+      var v = $("video", el); if (!v) return;
+      el.addEventListener("pointerenter", function () { el.classList.add("is-playing"); var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); });
+      el.addEventListener("pointerleave", function () { el.classList.remove("is-playing"); v.pause(); });
+    });
+  };
+  var shortcode = function (url) { var m = String(url).match(/instagram\.com\/(?:[^\/]+\/)?(reel|reels|p|tv)\/([A-Za-z0-9_-]+)/); return m ? { kind: m[1] === "p" ? "p" : "reel", code: m[2] } : null; };
+
+  // modal with Instagram's own player, loaded only when someone taps a reel
+  var igModal = null, igScript = false;
+  var openReel = function (t) {
+    var sc = t.url ? shortcode(t.url) : null;
+    if (!sc) { window.open(t.url || IG_URL, "_blank", "noopener"); return; }
+    if (!igModal) {
+      igModal = doc.createElement("div"); igModal.className = "ig-modal"; igModal.setAttribute("role", "dialog"); igModal.setAttribute("aria-modal", "true"); igModal.setAttribute("aria-label", "Instagram reel");
+      igModal.innerHTML = '<button class="ig-modal-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="ig-modal-box"></div>';
+      doc.body.appendChild(igModal);
+      var shut = function () { igModal.classList.remove("is-on"); doc.documentElement.style.overflow = ""; setTimeout(function () { igModal.style.display = "none"; $(".ig-modal-box", igModal).innerHTML = ""; }, 350); };
+      $(".ig-modal-close", igModal).addEventListener("click", shut);
+      igModal.addEventListener("click", function (e) { if (e.target === igModal) shut(); });
+      doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && igModal.classList.contains("is-on")) shut(); });
+    }
+    var permalink = "https://www.instagram.com/" + sc.kind + "/" + sc.code + "/";
+    $(".ig-modal-box", igModal).innerHTML = '<blockquote class="instagram-media" data-instgrm-permalink="' + permalink + '?utm_source=ig_embed" data-instgrm-version="14"><p class="ig-modal-load">Loading reel… <a href="' + permalink + '" target="_blank" rel="noopener">Open on Instagram</a></p></blockquote>';
+    igModal.style.display = "flex"; doc.documentElement.style.overflow = "hidden";
+    requestAnimationFrame(function () { igModal.classList.add("is-on"); });
+    if (window.instgrm && window.instgrm.Embeds) window.instgrm.Embeds.process();
+    else if (!igScript) { igScript = true; var sc2 = doc.createElement("script"); sc2.async = true; sc2.src = "https://www.instagram.com/embed.js"; doc.body.appendChild(sc2); }
+  };
+
+  if (igEl && igRail) {
+    igRail.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-ig-i]"); if (!b) return;
+      openReel(igTiles[+b.getAttribute("data-ig-i")]);
+    });
+    var fromList = function () {
+      if (IG_REELS.length) {
+        renderIg(IG_REELS.map(function (r, i) {
+          r = typeof r === "string" ? { url: r } : r;
+          return { url: r.url, cover: r.cover ? IMG + r.cover : igFallbackCover(i), caption: r.caption || "", reel: true, label: r.caption || "Watch reel on Instagram" };
+        }));
+      } else {
+        renderIg([0, 1, 2, 3, 4, 5].map(function (i) { return { url: IG_URL, cover: igFallbackCover(i), reel: false, label: "Open Chulbuli on Instagram" }; }));
+      }
+    };
+    if (IG_FEED) {
+      fromList();
+      onView(igEl, function () {
+        fetch(IG_FEED).then(function (r) { return r.json(); }).then(function (d) {
+          var posts = (Array.isArray(d) ? d : d.posts || []).slice(0, 12);
+          if (!posts.length) return;
+          renderIg(posts.map(function (p) {
+            var size = p.sizes && (p.sizes.medium || p.sizes.large || p.sizes.small);
+            var isVid = p.mediaType === "VIDEO";
+            return {
+              url: p.permalink, reel: isVid,
+              cover: (size && size.mediaUrl) || p.thumbnailUrl || p.mediaUrl,
+              video: isVid ? p.mediaUrl : "",
+              caption: (p.prunedCaption || p.caption || "").split("\n")[0].slice(0, 90),
+              label: isVid ? "Watch reel on Instagram" : "View post on Instagram"
+            };
+          }));
+        }).catch(function () {});
+      }, .05);
+    } else fromList();
   }
 
   /* ----------------------------------------------------------------- chat */

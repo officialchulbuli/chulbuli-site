@@ -994,6 +994,20 @@ const SIZE_CHART = [
 const WHATSAPP = "919256220997";
 const INSTAGRAM = "https://www.instagram.com/chulbuli.official_/";
 
+/* Instagram reels on the homepage. Use ONE of these two:
+
+   A. Automatic (recommended): paste your Behold.so JSON feed link here.
+      Example: const INSTAGRAM_FEED = "https://feeds.behold.so/AbC123xyz";        */
+const INSTAGRAM_FEED = "https://feeds.behold.so/Kv9FFCMsMtd41A382ScX";
+
+/* B. By hand: paste reel links (Instagram app: reel > ... > Copy link).
+      Newest first. A cover photo is optional (a file in assets/img).
+      Example:
+        "https://www.instagram.com/reel/C9xYzAbCdEf/",
+        { url: "https://www.instagram.com/reel/C8aBcDeFgHi/", cover: "crew-walk-sm.webp", caption: "New co-ords" },  */
+const INSTAGRAM_REELS = [
+];
+
 const CATEGORIES = [
   { id: "anarkali", label: "Anarkalis" },
   { id: "kurta-set", label: "Kurta sets" },

@@ -10,6 +10,11 @@
 <meta property="og:description" content="Message Chulbuli on WhatsApp or Instagram for sizing, availability and orders.">
 <meta property="og:image" content="assets/img/phulwari-anarkali-1.webp">
 <link rel="icon" href="assets/img/logo.png">
+<script>
+  (function () { try { var t = localStorage.getItem("chulbuli-theme");
+    if (t !== "dark" && t !== "light") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t); } catch (e) {} })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">

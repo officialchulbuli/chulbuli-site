@@ -4,24 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F5F0E8">
-<title>The collection — Chulbuli</title>
-<meta name="description" content="Every Chulbuli piece: short kurtis, kurta sets, anarkalis and co-ord sets from Jaipur.">
-<meta property="og:title" content="The collection — Chulbuli">
-<meta property="og:description" content="Every Chulbuli piece: short kurtis, kurta sets, anarkalis and co-ord sets from Jaipur.">
-<meta property="og:image" content="assets/img/phulwari-anarkali-1.webp">
+<title>Collection — Chulbuli</title>
+<meta name="description" content="The full Chulbuli rack: short kurtis, co-ords, kurta sets, kurtas, anarkalis and dresses from Jaipur. Order on WhatsApp.">
+<meta property="og:title" content="Collection — Chulbuli">
+<meta property="og:description" content="The full Chulbuli rack: short kurtis, co-ords, kurta sets, kurtas, anarkalis and dresses from Jaipur.">
+<meta property="og:image" content="assets/img/crew-walk.webp">
 <link rel="icon" href="assets/img/logo.png">
+<script>
+  (function () { try { var t = localStorage.getItem("chulbuli-theme");
+    if (t !== "dark" && t !== "light") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t); } catch (e) {} })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/collection.css">
 </head>
-<body>
+<body class="is-collection">
 <a class="skip-link" href="#main">Skip to content</a>
 
-<header class="masthead">
+<header class="masthead" data-stuck="true">
   <div class="wrap masthead__inner">
     <nav class="nav" aria-label="Main">
-      <a href="collection.html">Collection</a>
+      <a href="collection.html" aria-current="page">Collection</a>
       <a href="about.html">Our story</a>
       <a href="contact.html">Contact</a>
     </nav>
@@ -40,26 +46,33 @@
   <a href="https://wa.me/919256220997" target="_blank" rel="noopener" style="--i:3">WhatsApp</a>
 </nav>
 
-<main id="main">
-
-  <section class="wrap pt-head" style="padding-bottom:0">
-    <p class="eyebrow" data-reveal>Everything on the rack</p>
-    <h1 class="d2" style="margin-top:10px" data-reveal>The collection</h1>
-  </section>
-
-  <section class="wrap">
-    <div class="filter-toolbar">
-      <p class="eyebrow" data-count style="margin:0"></p>
-      <button class="filter-btn" data-open-filters aria-haspopup="dialog">
-        Filters <span class="filter-btn__dot" data-active-count>0</span>
-      </button>
+<main id="main" class="cl">
+  <div class="wrap">
+    <div class="cl-head">
+      <h1 class="cl-title" data-cl-title>Collection</h1>
+      <p class="cl-count" data-cl-count aria-live="polite"></p>
     </div>
-    <div class="grid" data-grid></div>
-    <p class="lede" style="margin-top:40px;max-width:60ch">Pieces marked &ldquo;ask availability&rdquo; are out of stock right now &mdash; message us anyway, we restock often.</p>
-  </section>
+  </div>
 
-  <section class="wrap" style="padding-bottom:clamp(40px,8vw,90px)"></section>
+  <div class="cl-bar" data-cl-bar>
+    <div class="cl-cats" role="tablist" aria-label="Categories" data-cl-cats></div>
+    <div class="wrap cl-refine">
+      <label class="cl-sel"><span>Occasion</span><select data-cl-occasion></select></label>
+      <label class="cl-sel"><span>Colour</span><select data-cl-colour></select></label>
+      <label class="cl-sel cl-sel--sort"><span>Sort</span><select data-cl-sort>
+        <option value="new">Newest first</option>
+        <option value="low">Price: low to high</option>
+        <option value="high">Price: high to low</option>
+      </select></label>
+      <label class="cl-chk"><input type="checkbox" data-cl-instock> <span>In stock only</span></label>
+    </div>
+  </div>
 
+  <div class="wrap">
+    <ul class="cl-grid" data-cl-grid></ul>
+    <p class="cl-empty" data-cl-empty hidden>Nothing matches these filters. <button type="button" data-cl-reset>Clear filters</button></p>
+    <nav class="cl-pager" data-cl-pager aria-label="Pages"></nav>
+  </div>
 </main>
 
 <footer class="footer">
@@ -75,6 +88,7 @@
         <h3>Shop</h3>
         <ul>
           <li><a href="collection.html?category=short-kurti">Short kurtis</a></li>
+          <li><a href="collection.html?category=co-ord">Co-ord sets</a></li>
           <li><a href="collection.html?category=kurta-set">Kurta sets</a></li>
           <li><a href="collection.html?category=anarkali">Anarkalis</a></li>
           <li><a href="collection.html">Everything</a></li>
@@ -106,64 +120,10 @@
   <div class="drawer__foot"></div>
 </aside>
 
-<aside class="drawer filter-drawer" id="filterDrawer" aria-label="Filters">
-  <div class="drawer__head">
-    <h2 style="font-size:1.35rem">Filters</h2>
-    <button data-close-panel aria-label="Close filters" style="font-size:1.5rem;line-height:1">&times;</button>
-  </div>
-  <div class="drawer__list">
-    <div class="filter-group">
-      <p class="filter-group__label">Type</p>
-      <div class="filters">
-        <button class="chip" data-filter="category:anarkali" aria-pressed="false">Anarkalis</button>
-        <button class="chip" data-filter="category:kurta-set" aria-pressed="false">Kurta sets</button>
-        <button class="chip" data-filter="category:short-kurti" aria-pressed="false">Short kurtis</button>
-        <button class="chip" data-filter="category:co-ord" aria-pressed="false">Co-ord sets</button>
-        <button class="chip" data-filter="category:dress" aria-pressed="false">Dresses</button>
-      </div>
-    </div>
-    <div class="filter-group">
-      <p class="filter-group__label">Occasion</p>
-      <div class="filters">
-        <button class="chip" data-filter="occasion:everyday" aria-pressed="false">Everyday</button>
-        <button class="chip" data-filter="occasion:work" aria-pressed="false">Work</button>
-        <button class="chip" data-filter="occasion:festive" aria-pressed="false">Festive</button>
-      </div>
-    </div>
-    <div class="filter-group">
-      <p class="filter-group__label">Colour</p>
-      <div class="filters">
-        <button class="chip" data-filter="colour:indigo" aria-pressed="false">Indigo</button>
-        <button class="chip" data-filter="colour:black" aria-pressed="false">Black</button>
-        <button class="chip" data-filter="colour:rust" aria-pressed="false">Rust</button>
-        <button class="chip" data-filter="colour:maroon" aria-pressed="false">Maroon</button>
-        <button class="chip" data-filter="colour:ivory" aria-pressed="false">Ivory</button>
-        <button class="chip" data-filter="colour:teal" aria-pressed="false">Teal</button>
-        <button class="chip" data-filter="colour:green" aria-pressed="false">Green</button>
-        <button class="chip" data-filter="colour:red" aria-pressed="false">Red</button>
-        <button class="chip" data-filter="colour:plum" aria-pressed="false">Plum</button>
-        <button class="chip" data-filter="colour:pink" aria-pressed="false">Pink</button>
-      </div>
-    </div>
-    <div class="filter-group">
-      <p class="filter-group__label">Size</p>
-      <div class="filters">
-        <button class="chip" data-filter="size:M" aria-pressed="false">M</button>
-        <button class="chip" data-filter="size:L" aria-pressed="false">L</button>
-        <button class="chip" data-filter="size:XL" aria-pressed="false">XL</button>
-        <button class="chip" data-filter="size:XXL" aria-pressed="false">XXL</button>
-        <button class="chip" data-filter="size:XXXL" aria-pressed="false">XXXL</button>
-      </div>
-    </div>
-  </div>
-  <div class="drawer__foot" style="display:flex;gap:10px">
-    <button class="btn btn--quiet" data-clear-filters style="flex:1">Clear all</button>
-    <button class="btn" data-close-panel style="flex:1" data-show-results>Show results</button>
-  </div>
-</aside>
-
+<script src="assets/js/theme.js"></script>
 <script src="assets/js/products.js"></script>
 <script src="assets/js/app.js"></script>
+<script src="assets/js/collection.js"></script>
 <script>document.getElementById("yr").textContent=new Date().getFullYear();</script>
 </body>
 </html>
