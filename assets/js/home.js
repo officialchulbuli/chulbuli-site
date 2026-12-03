@@ -463,9 +463,9 @@
     var p = ps[(i * 5) % ps.length]; return p ? src(p.images[1], true) : "";
   };
   var igTile = function (t, i) {
-    return '<button class="ig-tile" type="button" data-ig-i="' + i + '" aria-label="' + esc(t.label || "Watch on Instagram") + '">' +
+    return '<button class="ig-tile' + (t.video ? '' : ' is-still') + '" type="button" data-ig-i="' + i + '" aria-label="' + esc(t.label || "Watch on Instagram") + '">' +
       '<img src="' + esc(t.cover) + '" alt="" loading="lazy" decoding="async">' +
-      (t.video ? '<video muted loop playsinline preload="none" src="' + esc(t.video) + '"></video>' : '') +
+      (t.video ? '<video muted loop playsinline preload="none" data-src="' + esc(t.video) + '" data-start="' + (t.start || 0) + '"></video>' : '') +
       (t.reel ? REEL : '') + PLAY +
       (t.caption ? '<span class="ig-cap">' + esc(t.caption) + '</span>' : '') +
     '</button>';
@@ -474,11 +474,24 @@
   var renderIg = function (tiles) {
     igTiles = tiles;
     igRail.innerHTML = tiles.map(igTile).join("");
-    if (fine && !reduce) $$(".ig-tile", igRail).forEach(function (el) {
-      var v = $("video", el); if (!v) return;
-      el.addEventListener("pointerenter", function () { el.classList.add("is-playing"); var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); });
-      el.addEventListener("pointerleave", function () { el.classList.remove("is-playing"); v.pause(); });
+    igSync();
+  };
+  var igLive = false;
+  var igSync = function () {
+    $$(".ig-tile video", igRail).forEach(function (v) {
+      var tile = v.parentNode;
+      if (reduce || !igLive) { v.pause(); tile.classList.remove("is-live"); return; }
+      if (!v.getAttribute("src")) {
+        v.addEventListener("loadedmetadata", function () {
+          var st = parseFloat(v.getAttribute("data-start")) || 0;
+          if (st && v.duration > st + 1) { try { v.currentTime = st; } catch (e) {} }
+        }, { once: true });
+        v.addEventListener("playing", function () { tile.classList.add("is-live"); });
+        v.src = v.getAttribute("data-src");
+      }
+      var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
     });
+    igEl.classList.toggle("is-inview", igLive && !reduce);
   };
   var shortcode = function (url) { var m = String(url).match(/instagram\.com\/(?:[^\/]+\/)?(reel|reels|p|tv)\/([A-Za-z0-9_-]+)/); return m ? { kind: m[1] === "p" ? "p" : "reel", code: m[2] } : null; };
 
@@ -505,6 +518,9 @@
   };
 
   if (igEl && igRail) {
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) { igLive = es[0].isIntersecting; igSync(); }, { threshold: .15 }).observe(igEl);
+    } else { igLive = true; }
     igRail.addEventListener("click", function (e) {
       var b = e.target.closest("[data-ig-i]"); if (!b) return;
       openReel(igTiles[+b.getAttribute("data-ig-i")]);
@@ -516,7 +532,8 @@
           return { url: r.url, cover: r.cover ? IMG + r.cover : igFallbackCover(i), caption: r.caption || "", reel: true, label: r.caption || "Watch reel on Instagram" };
         }));
       } else {
-        renderIg([0, 1, 2, 3].map(function (i) { return { url: IG_URL, cover: igFallbackCover(i), reel: false, label: "Open Chulbuli on Instagram" }; }));
+        var fv = ["assets/hero-video-hq-sm.mp4", "assets/hero-film-sm.mp4"];
+        renderIg([0, 1, 2, 3].map(function (i) { return { url: IG_URL, cover: igFallbackCover(i), video: fv[i % 2], start: i < 2 ? 0 : 3, reel: false, label: "Open Chulbuli on Instagram" }; }));
       }
     };
     if (IG_FEED) {

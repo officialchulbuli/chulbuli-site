@@ -429,7 +429,12 @@ body.is-home[data-menu="open"] .masthead.is-film .brand img { filter: none; }
 @media (min-width: 760px) { .ig-tile { aspect-ratio: 5 / 8; } }
 .ig-tile img, .ig-tile video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; transition: transform 1.6s var(--ease); }
 .ig-tile video { opacity: 0; transition: opacity .5s var(--ease-soft); }
-.ig-tile.is-playing video { opacity: 1; }
+.ig-tile.is-live video { opacity: 1; }
+.ig-tile.is-live .ig-play { opacity: 0; }
+/* photo posts can't play, so they drift slowly while the section is on screen */
+@keyframes ig-drift { from { transform: scale(1) translateY(0); } to { transform: scale(1.09) translateY(-1.5%); } }
+.ig.is-inview .ig-tile.is-still img { animation: ig-drift 8s ease-in-out infinite alternate; }
+.ig.is-inview .ig-tile.is-still:nth-child(even) img { animation-duration: 10s; animation-direction: alternate-reverse; }
 .ig-tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,8,2,.28) 0%, rgba(14,8,2,0) 30%, rgba(14,8,2,0) 60%, rgba(14,8,2,.62) 100%); pointer-events: none; }
 .ig-play {
   position: absolute; z-index: 2; left: 50%; top: 50%; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%;
@@ -443,7 +448,6 @@ body.is-home[data-menu="open"] .masthead.is-film .brand img { filter: none; }
 @media (hover: hover) and (pointer: fine) {
   .ig-tile:hover img { transform: scale(1.05); }
   .ig-tile:hover .ig-play { transform: scale(1.12); }
-  .ig-tile.is-playing .ig-play { opacity: 0; }
 }
 .ig-tile:focus-visible { outline: 2px solid var(--rust); outline-offset: 3px; }
 
