@@ -417,18 +417,16 @@ body.is-home[data-menu="open"] .masthead.is-film .brand img { filter: none; }
 @media (max-width: 759px) { .ig-head { flex-direction: column; align-items: flex-start; } }
 
 .ig-rail {
-  display: grid; grid-auto-flow: column; grid-auto-columns: 58vw; gap: 10px;
-  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
-  padding-inline: var(--pad); scroll-padding-inline: var(--pad);
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+  padding-inline: var(--pad);
 }
-.ig-rail::-webkit-scrollbar { display: none; }
-@media (min-width: 760px)  { .ig-rail { grid-auto-columns: calc((100vw - 2 * var(--pad) - 3 * 14px) / 3.4); gap: 14px; } }
-@media (min-width: 1100px) { .ig-rail { grid-auto-columns: calc((100vw - 2 * var(--pad) - 5 * 16px) / 6); gap: 16px; } }
+@media (min-width: 760px)  { .ig-rail { grid-template-columns: repeat(4, 1fr); gap: 16px; } }
 
 .ig-tile {
   position: relative; display: block; aspect-ratio: 9 / 16; overflow: hidden; border-radius: 6px;
   background: var(--card); color: #fff; scroll-snap-align: start; cursor: pointer; padding: 0; text-align: left; width: 100%;
 }
+@media (min-width: 760px) { .ig-tile { aspect-ratio: 5 / 8; } }
 .ig-tile img, .ig-tile video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; transition: transform 1.6s var(--ease); }
 .ig-tile video { opacity: 0; transition: opacity .5s var(--ease-soft); }
 .ig-tile.is-playing video { opacity: 1; }

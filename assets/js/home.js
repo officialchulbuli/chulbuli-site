@@ -511,19 +511,19 @@
     });
     var fromList = function () {
       if (IG_REELS.length) {
-        renderIg(IG_REELS.map(function (r, i) {
+        renderIg(IG_REELS.slice(0, 4).map(function (r, i) {
           r = typeof r === "string" ? { url: r } : r;
           return { url: r.url, cover: r.cover ? IMG + r.cover : igFallbackCover(i), caption: r.caption || "", reel: true, label: r.caption || "Watch reel on Instagram" };
         }));
       } else {
-        renderIg([0, 1, 2, 3, 4, 5].map(function (i) { return { url: IG_URL, cover: igFallbackCover(i), reel: false, label: "Open Chulbuli on Instagram" }; }));
+        renderIg([0, 1, 2, 3].map(function (i) { return { url: IG_URL, cover: igFallbackCover(i), reel: false, label: "Open Chulbuli on Instagram" }; }));
       }
     };
     if (IG_FEED) {
       fromList();
       onView(igEl, function () {
         fetch(IG_FEED).then(function (r) { return r.json(); }).then(function (d) {
-          var posts = (Array.isArray(d) ? d : d.posts || []).slice(0, 12);
+          var posts = (Array.isArray(d) ? d : d.posts || []).slice(0, 4);
           if (!posts.length) return;
           renderIg(posts.map(function (p) {
             var size = p.sizes && (p.sizes.medium || p.sizes.large || p.sizes.small);
