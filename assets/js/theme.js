@@ -22,7 +22,7 @@
   function apply(t) {
     root.setAttribute("data-theme", t);
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", t === "dark" ? "#121729" : "#F5F0E8");
+    if (meta) meta.setAttribute("content", t === "dark" ? "#1A120B" : "#F5F0E8");
     var btns = document.querySelectorAll("[data-theme-toggle]");
     for (var i = 0; i < btns.length; i++) {
       btns[i].setAttribute("aria-pressed", t === "dark" ? "true" : "false");
@@ -31,6 +31,9 @@
   }
 
   apply(preferred());
+
+  // photo zoom for product pages
+  if (!window.__chulbuliZoom) { var z = document.createElement("script"); z.src = "assets/js/zoom.js"; document.head.appendChild(z); }
 
   var ICON =
     '<svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a8.4 8.4 0 1 0 10.8 10.8Z"/></svg>' +

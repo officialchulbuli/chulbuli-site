@@ -20,6 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/img/hero-film-poster.jpg">
+<meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/home.css">
 </head>
@@ -91,10 +92,10 @@
           </video>
         </div>
         <div class="h-slide" data-slide>
-          <picture>
-            <source media="(max-width: 720px)" srcset="assets/img/hero-main-tall-sm.webp 640w, assets/img/hero-main-tall.webp 1010w">
-            <img class="h-media" src="assets/img/hero-main.webp" srcset="assets/img/hero-main-sm.webp 800w, assets/img/hero-main.webp 1600w" alt="A woman in a beige Chulbuli anarkali, block-printed with red roses, standing at a sandstone pillar in Jaipur" loading="lazy">
-          </picture>
+          <video class="h-media" muted loop playsinline preload="metadata" poster="assets/img/hero-video-hq-poster.jpg" style="object-position:50% 20%">
+            <source src="assets/hero-video-hq-sm.mp4" type="video/mp4" media="(max-width: 760px)">
+            <source src="assets/hero-video-hq.mp4" type="video/mp4">
+          </video>
         </div>
         <div class="h-shade" data-shade></div>
       </div>
@@ -110,8 +111,8 @@
         <div class="h-actions">
           <a class="h-btn mag" href="collection.html">See the collection</a>
           <div class="h-dots" role="tablist" aria-label="Hero slides">
-            <button class="h-dot is-active" role="tab" aria-selected="true" aria-label="Show film" data-goto="0"><i></i></button>
-            <button class="h-dot" role="tab" aria-selected="false" aria-label="Show photo" data-goto="1"><i></i></button>
+            <button class="h-dot is-active" role="tab" aria-selected="true" aria-label="Show the group film" data-goto="0"><i></i></button>
+            <button class="h-dot" role="tab" aria-selected="false" aria-label="Show the second film" data-goto="1"><i></i></button>
           </div>
         </div>
       </div>
@@ -203,8 +204,8 @@
       <figure class="st-visual" data-st-visual>
         <div class="st-archwrap">
           <div class="st-arch">
-            <video autoplay muted loop playsinline preload="metadata" poster="assets/img/hero-video-poster.jpg" aria-label="A woman in a maroon Chulbuli dress walking through a Jaipur courtyard">
-              <source src="assets/hero-video.mp4" type="video/mp4">
+            <video autoplay muted loop playsinline preload="metadata" poster="assets/img/hero-video-hq-poster.jpg" aria-label="A woman in a maroon Chulbuli dress walking through a Jaipur courtyard">
+              <source src="assets/hero-video-hq-sm.mp4" type="video/mp4">
             </video>
           </div>
           <svg class="st-arch-line" aria-hidden="true"><use href="#arch-line"/></svg>

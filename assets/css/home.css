@@ -7,11 +7,11 @@
 :root {
   --arch: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 140' preserveAspectRatio='none'><path fill='black' d='M0 140 L0 62 L6 62 A11.46 11.46 0 0 1 9.17 43.16 A11.46 11.46 0 0 1 18.32 26.39 A11.46 11.46 0 0 1 32.44 13.53 A11.46 11.46 0 0 1 50.00 6.00 A11.46 11.46 0 0 1 67.56 13.53 A11.46 11.46 0 0 1 81.68 26.39 A11.46 11.46 0 0 1 90.83 43.16 A11.46 11.46 0 0 1 94.00 62.00 L100 62 L100 140 Z'/></svg>");
   --stamp-a: #A74D0C;
-  --stamp-b: #2A3560;
-  --wa-bg: #1E2747;
+  --stamp-b: #464D31;
+  --wa-bg: #464D31;
 }
-:root[data-theme="dark"] { --stamp-a: #E38C52; --stamp-b: #C29A62; --wa-bg: #0A0E1C; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --stamp-a: #E38C52; --stamp-b: #C29A62; --wa-bg: #0A0E1C; } }
+:root[data-theme="dark"] { --stamp-a: #E2894A; --stamp-b: #A9B07E; --wa-bg: #2B311F; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --stamp-a: #E2894A; --stamp-b: #A9B07E; --wa-bg: #2B311F; } }
 
 .home { overflow-x: clip; }
 
@@ -92,7 +92,7 @@ body.is-home[data-menu="open"] .masthead.is-film .brand img { filter: none; }
 .h-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.4s var(--ease-soft); }
 .h-slide.is-active { opacity: 1; }
 .h-slide picture { display: block; width: 100%; height: 100%; }
-.h-media { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; transform: scale(var(--zoom, 1.06)); transform-origin: 50% 55%; }
+.h-media { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; transform: scale(var(--zoom, 1)); transform-origin: 50% 55%; }
 .h-shade {
   position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(180deg, rgba(14,8,2,.45) 0%, rgba(14,8,2,0) 26%, rgba(14,8,2,0) 50%, rgba(14,8,2,.7) 100%);

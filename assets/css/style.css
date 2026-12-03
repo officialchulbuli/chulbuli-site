@@ -466,7 +466,7 @@ body[data-leaving="true"] { opacity: 0; }
 }
 /* ==========================================================================
    v3 — THEMES + PREMIUM REFINEMENTS (sitewide)
-   Light: Jaipur paper.  Dark: indigo night, the colour of the dye vat.
+   Light: Jaipur paper.  Dark: kattha brown, from the brand ink, with rust and olive.
    ========================================================================== */
 
 :root {
@@ -477,28 +477,28 @@ body[data-leaving="true"] { opacity: 0; }
   color-scheme: light;
 }
 :root[data-theme="dark"] {
-  --paper:      #121729;
-  --paper-warm: #1A2039;
-  --ink:        #F1E8DA;
-  --ink-soft:   #A9A5A7;
-  --rust:       #E38C52;
-  --olive:      #222A4A;
-  --hair:       rgba(241,232,218,.13);
-  --deep:       #0A0E1C;
-  --card:       #1E2542;
+  --paper:      #1A120B;
+  --paper-warm: #241911;
+  --ink:        #F3EADC;
+  --ink-soft:   #B9A894;
+  --rust:       #E2894A;
+  --olive:      #39402A;
+  --hair:       rgba(243,234,220,.13);
+  --deep:       #100A05;
+  --card:       #2C2016;
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper:      #121729;
-    --paper-warm: #1A2039;
-    --ink:        #F1E8DA;
-    --ink-soft:   #A9A5A7;
-    --rust:       #E38C52;
-    --olive:      #222A4A;
-    --hair:       rgba(241,232,218,.13);
-    --deep:       #0A0E1C;
-    --card:       #1E2542;
+    --paper:      #1A120B;
+    --paper-warm: #241911;
+    --ink:        #F3EADC;
+    --ink-soft:   #B9A894;
+    --rust:       #E2894A;
+    --olive:      #39402A;
+    --hair:       rgba(243,234,220,.13);
+    --deep:       #100A05;
+    --card:       #2C2016;
     color-scheme: dark;
   }
 }

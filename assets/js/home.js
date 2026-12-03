@@ -53,13 +53,17 @@
     hero.classList.add(reduce ? "is-static" : "is-armed");
     requestAnimationFrame(function () { requestAnimationFrame(function () { hero.classList.add("is-loaded"); }); });
 
-    var video = $("video", hero);
-    if (video) { video.muted = true; var pr = video.play(); if (pr && pr.catch) pr.catch(function () {}); }
+    var playIn = function (slide, on) {
+      var v = $("video", slide); if (!v) return;
+      v.muted = true;
+      if (on) { try { v.currentTime = 0; } catch (e) {} var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      else v.pause();
+    };
 
-    var cur = 0, timer = null, DUR = 9000;
+    var cur = 0, timer = null, DUR = 10000;
     var showSlide = function (n) {
       cur = n;
-      H.slides.forEach(function (s, i) { s.classList.toggle("is-active", i === n); });
+      H.slides.forEach(function (s, i) { s.classList.toggle("is-active", i === n); playIn(s, i === n); });
       H.dots.forEach(function (d, i) { d.classList.remove("is-active"); d.setAttribute("aria-selected", i === n ? "true" : "false"); });
       var d = H.dots[n]; if (d) { void d.offsetWidth; d.classList.add("is-active"); }
       clearTimeout(timer);
@@ -100,7 +104,7 @@
     fs.left = (gx - o) + "px"; fs.top = (gy - o) + "px"; fs.width = (mw + o * 2) + "px"; fs.height = (mh + o) + "px";
     fs.opacity = clamp((p - 0.55) / 0.3, 0, 1) * 0.55;
 
-    var zoom = (1.06 - 0.06 * e).toFixed(4);
+    var zoom = "1";
     for (var i = 0; i < H.media.length; i++) H.media[i].style.setProperty("--zoom", zoom);
 
     var c = clamp(p / 0.24, 0, 1);
