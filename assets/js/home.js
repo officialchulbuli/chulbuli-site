@@ -473,23 +473,46 @@
   var igTiles = [];
   var renderIg = function (tiles) {
     igTiles = tiles;
+    // free the old videos before replacing them, so they stop downloading
+    $$(".ig-tile video", igRail).forEach(function (v) { try { v.pause(); v.removeAttribute("src"); v.load(); } catch (e) {} });
     igRail.innerHTML = tiles.map(igTile).join("");
     igSync();
   };
   var igLive = false;
+  var igGo = function (v) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); };
+  var igWire = function (v) {
+    var tile = v.parentNode;
+    v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.setAttribute("playsinline", "");
+    v.addEventListener("loadedmetadata", function () {
+      var st = parseFloat(v.getAttribute("data-start")) || 0;
+      if (st && v.duration > st + 1) { try { v.currentTime = st; } catch (e) {} }
+    }, { once: true });
+    v.addEventListener("playing", function () { tile.classList.add("is-live"); tile.classList.remove("is-still"); });
+    v.addEventListener("pause", function () { if (!igLive) tile.classList.remove("is-live"); });
+    // Instagram's own video files can be slow or stall; nudge the player until it runs
+    v.addEventListener("canplay", function () { if (igLive) igGo(v); });
+    v.addEventListener("stalled", function () { if (igLive) setTimeout(function () { if (igLive && v.paused) igGo(v); }, 600); });
+    var tries = 0;
+    var watch = function () {
+      if (!v.isConnected || tile.classList.contains("is-live")) return;
+      if (igLive) {
+        tries++;
+        if (v.error) { v.src = v.getAttribute("data-src"); v.load(); }   // only restart a download that actually failed
+        igGo(v);
+      }
+      if (tries < 8) setTimeout(watch, 2500);
+      else tile.classList.add("is-still");   // gave up: show the drifting photo instead of a frozen frame
+    };
+    setTimeout(watch, 2500);
+    v.src = v.getAttribute("data-src");
+    v.preload = "auto";
+  };
   var igSync = function () {
     $$(".ig-tile video", igRail).forEach(function (v) {
       var tile = v.parentNode;
       if (reduce || !igLive) { v.pause(); tile.classList.remove("is-live"); return; }
-      if (!v.getAttribute("src")) {
-        v.addEventListener("loadedmetadata", function () {
-          var st = parseFloat(v.getAttribute("data-start")) || 0;
-          if (st && v.duration > st + 1) { try { v.currentTime = st; } catch (e) {} }
-        }, { once: true });
-        v.addEventListener("playing", function () { tile.classList.add("is-live"); });
-        v.src = v.getAttribute("data-src");
-      }
-      var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+      if (!v.getAttribute("src")) igWire(v);
+      igGo(v);
     });
     igEl.classList.toggle("is-inview", igLive && !reduce);
   };
