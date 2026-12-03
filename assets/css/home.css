@@ -472,3 +472,6 @@ body.is-home[data-menu="open"] .masthead.is-film .brand img { filter: none; }
   .chat { transform: none; }
   .hs-dot::before, .hs-dot::after { animation: none; display: none; }
 }
+
+/* ?igdebug=1 shows what each Instagram tile is doing */
+.ig-dbg { position: absolute; z-index: 5; left: 6px; right: 6px; top: 40px; padding: 6px 8px; border-radius: 6px; background: rgba(0,0,0,.78); color: #9CFF9C; font: 11px/1.35 ui-monospace, Menlo, monospace; word-break: break-all; pointer-events: none; }

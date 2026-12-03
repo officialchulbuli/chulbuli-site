@@ -477,6 +477,22 @@
     $$(".ig-tile video", igRail).forEach(function (v) { try { v.pause(); v.removeAttribute("src"); v.load(); } catch (e) {} });
     igRail.innerHTML = tiles.map(igTile).join("");
     igSync();
+    if (/[?&]igdebug=1/.test(location.search)) igDebug();
+  };
+  var igDebugTimer = 0;
+  var igDebug = function () {
+    clearInterval(igDebugTimer);
+    var paint = function () {
+      $$(".ig-tile", igRail).forEach(function (tile, i) {
+        var v = $("video", tile), t = igTiles[i] || {};
+        var box = $(".ig-dbg", tile);
+        if (!box) { box = doc.createElement("span"); box.className = "ig-dbg"; tile.appendChild(box); }
+        box.textContent = "#" + (i + 1) + " " + (t.dbg || "fallback") + (v
+          ? " | paused:" + v.paused + " ready:" + v.readyState + " net:" + v.networkState + " err:" + (v.error ? v.error.code + " " + (v.error.message || "") : "none") + " t:" + v.currentTime.toFixed(1) + " live:" + tile.classList.contains("is-live")
+          : " | NO <video> element");
+      });
+    };
+    paint(); igDebugTimer = setInterval(paint, 1000);
   };
   var igLive = false;
   var igGo = function (v) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); };
@@ -572,6 +588,7 @@
               url: p.permalink, reel: isVid,
               cover: (size && size.mediaUrl) || p.thumbnailUrl || p.mediaUrl,
               video: isVid ? p.mediaUrl : "",
+              dbg: p.mediaType + " / reel:" + p.isReel + " / video url: " + (p.mediaUrl ? String(p.mediaUrl).replace(/^https?:\/\/([^\/]+).*$/, "$1") : "NONE"),
               caption: (p.prunedCaption || p.caption || "").split("\n")[0].slice(0, 90),
               label: isVid ? "Watch reel on Instagram" : "View post on Instagram"
             };
