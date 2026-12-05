@@ -6,7 +6,7 @@
 
    id        unique, lowercase, no spaces. Used in the page address.
    name      shown everywhere.
-   price     number only. PLACEHOLDER VALUES — replace with your real prices.
+   price     number only. real prices in rupees.
    category  anarkali | kurta-set | kurta | short-kurti | co-ord | dress
    occasion  everyday | work | festive
    colour    rust | indigo | olive | teal | green | red | maroon | plum | pink | ivory | black | mustard
@@ -22,7 +22,7 @@ const PRODUCTS = [
   {
     id: "gulaabi-ikat-maxi-dress",
     name: "Gulaabi Ikat Maxi Dress",
-    price: 1499,
+    price: 1199,
     category: "dress",
     occasion: "everyday",
     colour: "pink",
@@ -34,7 +34,7 @@ const PRODUCTS = [
   {
     id: "neel-bagru-maxi-dress",
     name: "Neel Bagru Maxi Dress",
-    price: 1499,
+    price: 1199,
     category: "dress",
     occasion: "everyday",
     colour: "indigo",
@@ -46,7 +46,7 @@ const PRODUCTS = [
   {
     id: "geru-tiered-anarkali",
     name: "Geru Tiered Anarkali",
-    price: 2299,
+    price: 1899,
     category: "anarkali",
     occasion: "festive",
     colour: "rust",
@@ -58,7 +58,7 @@ const PRODUCTS = [
   {
     id: "neel-ajrakh-shirt",
     name: "Neel Ajrakh Shirt",
-    price: 1299,
+    price: 1599,
     category: "short-kurti",
     occasion: "work",
     colour: "indigo",
@@ -70,7 +70,7 @@ const PRODUCTS = [
   {
     id: "marun-genda-co-ord",
     name: "Marun Genda Co-ord",
-    price: 1999,
+    price: 1299,
     category: "co-ord",
     occasion: "festive",
     colour: "maroon",
@@ -82,7 +82,7 @@ const PRODUCTS = [
   {
     id: "kaali-kadhai-kurti",
     name: "Kaali Kadhai Kurti",
-    price: 1299,
+    price: 1399,
     category: "short-kurti",
     occasion: "work",
     colour: "black",
@@ -94,7 +94,7 @@ const PRODUCTS = [
   {
     id: "neel-mehraab-anarkali",
     name: "Neel Mehraab Anarkali",
-    price: 2299,
+    price: 1899,
     category: "anarkali",
     occasion: "festive",
     colour: "indigo",
@@ -106,7 +106,7 @@ const PRODUCTS = [
   {
     id: "kaali-jaal-shirt",
     name: "Kaali Jaal Shirt",
-    price: 1199,
+    price: 1499,
     category: "short-kurti",
     occasion: "work",
     colour: "black",
@@ -118,7 +118,7 @@ const PRODUCTS = [
   {
     id: "champa-satin-co-ord",
     name: "Champa Satin Co-ord",
-    price: 2499,
+    price: 2899,
     category: "co-ord",
     occasion: "festive",
     colour: "ivory",
@@ -130,7 +130,7 @@ const PRODUCTS = [
   {
     id: "sindoori-ajrakh-shirt",
     name: "Sindoori Ajrakh Shirt",
-    price: 1299,
+    price: 749,
     category: "short-kurti",
     occasion: "everyday",
     colour: "rust",
@@ -142,7 +142,7 @@ const PRODUCTS = [
   {
     id: "moti-kadhai-co-ord",
     name: "Moti Kadhai Co-ord",
-    price: 1999,
+    price: 1799,
     category: "co-ord",
     occasion: "work",
     colour: "ivory",
@@ -154,7 +154,7 @@ const PRODUCTS = [
   {
     id: "kaali-bel-kurti",
     name: "Kaali Bel Kurti",
-    price: 1099,
+    price: 1799,
     category: "short-kurti",
     occasion: "everyday",
     colour: "black",
@@ -166,7 +166,7 @@ const PRODUCTS = [
   {
     id: "mehndi-pintuck-co-ord",
     name: "Mehndi Pintuck Co-ord",
-    price: 1899,
+    price: 2699,
     category: "co-ord",
     occasion: "work",
     colour: "olive",
@@ -178,7 +178,7 @@ const PRODUCTS = [
   {
     id: "gulkhaira-kurta",
     name: "Gulkhaira Kurta",
-    price: 1599,
+    price: 1799,
     category: "kurta",
     occasion: "everyday",
     colour: "red",
@@ -190,7 +190,7 @@ const PRODUCTS = [
   {
     id: "hari-titli-kurti",
     name: "Hari Titli Kurti",
-    price: 1199,
+    price: 1699,
     category: "short-kurti",
     occasion: "everyday",
     colour: "olive",
@@ -214,7 +214,7 @@ const PRODUCTS = [
   {
     id: "chai-satin-co-ord",
     name: "Chai Satin Co-ord",
-    price: 2799,
+    price: 3699,
     category: "co-ord",
     occasion: "festive",
     colour: "ivory",
@@ -226,7 +226,7 @@ const PRODUCTS = [
   {
     id: "haldi-patchwork-set",
     name: "Haldi Patchwork Set",
-    price: 2199,
+    price: 3699,
     category: "co-ord",
     occasion: "work",
     colour: "mustard",
@@ -250,7 +250,7 @@ const PRODUCTS = [
   {
     id: "geru-paisley-set",
     name: "Geru Paisley Set",
-    price: 1999,
+    price: 3199,
     category: "co-ord",
     occasion: "work",
     colour: "rust",
@@ -262,7 +262,7 @@ const PRODUCTS = [
   {
     id: "kaali-jhalar-set",
     name: "Kaali Jhalar Set",
-    price: 2099,
+    price: 1899,
     category: "kurta-set",
     occasion: "festive",
     colour: "black",
@@ -274,7 +274,7 @@ const PRODUCTS = [
   {
     id: "tanmatra-ikat-kurta",
     name: "Tanmatra Ikat Kurta",
-    price: 1299,
+    price: 1699,
     category: "kurta",
     occasion: "everyday",
     colour: "red",
@@ -286,7 +286,7 @@ const PRODUCTS = [
   {
     id: "suraj-anarkali",
     name: "Suraj Anarkali",
-    price: 2499,
+    price: 2699,
     category: "anarkali",
     occasion: "festive",
     colour: "ivory",
@@ -298,7 +298,7 @@ const PRODUCTS = [
   {
     id: "van-haritha-anarkali",
     name: "Van Haritha Anarkali",
-    price: 2699,
+    price: 2999,
     category: "anarkali",
     occasion: "festive",
     colour: "green",
@@ -310,7 +310,7 @@ const PRODUCTS = [
   {
     id: "sheesha-chunri-set",
     name: "Sheesha Chunri Set",
-    price: 2299,
+    price: 1999,
     category: "kurta-set",
     occasion: "festive",
     colour: "indigo",
@@ -322,7 +322,7 @@ const PRODUCTS = [
   {
     id: "neel-bageecha-anarkali",
     name: "Neel Bageecha Anarkali",
-    price: 2399,
+    price: 2699,
     category: "anarkali",
     occasion: "festive",
     colour: "indigo",
