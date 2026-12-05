@@ -22,7 +22,7 @@ const PRODUCTS = [
   {
     id: "rani-pintuck-anarkali",
     name: "Rani Pintuck Anarkali",
-    price: 1999,
+    price: 5799,
     category: "anarkali",
     occasion: "festive",
     colour: "pink",
@@ -34,7 +34,7 @@ const PRODUCTS = [
   {
     id: "rani-gulab-co-ord",
     name: "Rani Gulab Co-ord",
-    price: 1799,
+    price: 2299,
     category: "co-ord",
     occasion: "everyday",
     colour: "pink",
@@ -46,7 +46,7 @@ const PRODUCTS = [
   {
     id: "marun-ajrakh-kurti",
     name: "Marun Ajrakh Kurti",
-    price: 1299,
+    price: 999,
     category: "short-kurti",
     occasion: "everyday",
     colour: "maroon",
@@ -58,7 +58,7 @@ const PRODUCTS = [
   {
     id: "neel-phool-angrakha-kurta",
     name: "Neel Phool Angrakha Kurta",
-    price: 1499,
+    price: 2199,
     category: "kurta",
     occasion: "everyday",
     colour: "indigo",
@@ -70,7 +70,7 @@ const PRODUCTS = [
   {
     id: "geru-sitara-anarkali",
     name: "Geru Sitara Anarkali",
-    price: 2299,
+    price: 2999,
     category: "anarkali",
     occasion: "festive",
     colour: "rust",
@@ -82,7 +82,7 @@ const PRODUCTS = [
   {
     id: "narangi-rani-kurta-set",
     name: "Narangi Rani Kurta Set",
-    price: 2199,
+    price: 2999,
     category: "kurta-set",
     occasion: "festive",
     colour: "rust",
